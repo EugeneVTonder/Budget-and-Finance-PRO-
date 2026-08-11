@@ -372,7 +372,8 @@
     background: var(--surface);
     border-top-left-radius: 22px; border-top-right-radius:22px;
     border: 1px solid var(--border); border-bottom:none;
-    max-height: 92vh; overflow-y:auto;
+    max-height: 92vh; max-height: 92dvh; overflow-y:auto;
+    overscroll-behavior: contain;
     padding: 10px 18px calc(env(safe-area-inset-bottom,0px) + 20px);
     animation: sheetUp 0.22s ease-out;
     box-sizing: border-box;
@@ -395,6 +396,7 @@
     background: var(--surface-2); border:1px solid var(--border); color:var(--text);
     font-family:'IBM Plex Mono'; font-size:22px; font-weight:500; border-radius: 14px;
     padding: 16px 0; transition: transform 0.05s;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   }
   #keypad button:active{ transform: scale(0.94); background:var(--surface-3); }
   #keypad button.kp-action{ color: var(--text-muted); font-family:'Sora'; font-size:16px; }
@@ -1173,6 +1175,47 @@
   </div>
 </div>
 <script>
+/* ============================================================
+   BODY SCROLL LOCK (mobile sheet stability)
+   While any bottom sheet is open, the background page must not be able to
+   scroll. Without this, iOS Safari's native date-picker / keyboard triggers
+   a viewport reflow that shifts the fixed sheet mid-touch, causing taps to
+   land on the wrong button (e.g. ⌫ registering as 0) and the layout to look
+   "broken" while a sheet is open. This watches every overlay/sheet toggle
+   generically (rather than editing every open/close function) and locks or
+   unlocks background scrolling accordingly.
+   ============================================================ */
+(function(){
+  let locked = false, savedY = 0;
+  function anySheetOpen(){
+    return !!document.querySelector('[id^="overlay"]:not(.hidden)');
+  }
+  function lock(){
+    if(locked) return;
+    locked = true;
+    savedY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-savedY) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+  }
+  function unlock(){
+    if(!locked) return;
+    locked = false;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    window.scrollTo(0, savedY);
+  }
+  function sync(){
+    if(anySheetOpen()) lock(); else unlock();
+  }
+  new MutationObserver(sync).observe(document.documentElement, { attributes:true, attributeFilter:['class'], subtree:true });
+  document.addEventListener('DOMContentLoaded', sync);
+})();
 /* ============================================================
    STATE
    ============================================================ */
