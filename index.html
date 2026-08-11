@@ -47,7 +47,7 @@
     min-height: 100vh;
     display:flex;
     flex-direction:column;
-    padding-bottom: 96px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     position: relative;
     width: 100%;
     overflow-x: hidden;
@@ -150,7 +150,6 @@
   .picker-cat-item:active { background:var(--surface-3); transform:scale(0.98); }
   .picker-cat-item .icon { font-size:20px; width:36px; text-align:center; flex-shrink:0; }
   .picker-cat-item .name { flex:1; font-weight:600; font-size:14px; }
-  .picker-cat-item .budget { font-size:12px; color:var(--text-muted); flex-shrink:0; }
   .picker-empty { text-align:center; padding:30px 20px; color:var(--text-muted); }
   #summaryBar{
     display:grid; grid-template-columns:1fr 1fr; gap:10px; padding: 4px 16px 10px;
@@ -343,15 +342,9 @@
   .cat-card .cat-budget-row{ font-size:11px; color:var(--text-muted); display:flex; justify-content:space-between; margin-top:4px; }
   .cat-progress-track{ height:5px; border-radius:3px; background:var(--surface-3); overflow:hidden; margin-top:6px; }
   .cat-progress-fill{ height:100%; border-radius:3px; }
-  .cat-drag-handle{
-    color:var(--text-faint); font-size:18px; cursor:grab; touch-action:none;
-    padding:4px 2px; flex-shrink:0; user-select:none;
-  }
-  .cat-card.dragging{ opacity:0.55; box-shadow:0 6px 20px rgba(0,0,0,0.35); z-index:5; }
-  .cat-card.drag-placeholder{ background:var(--surface-2); border:1.5px dashed var(--accent); }
   .cat-edit-btn{
     background:var(--surface-2); border:1px solid var(--border); color:var(--text-muted);
-    width:30px; height:30px; border-radius:50%; font-size:13px; flex-shrink:0;
+    width:36px; height:36px; border-radius:50%; font-size:14px; flex-shrink:0;
     display:flex; align-items:center; justify-content:center;
   }
   #addCategoryCard{
@@ -415,7 +408,8 @@
   .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
   .chip{
     background: var(--surface-2); border:1px solid var(--border); color:var(--text-muted);
-    padding: 8px 13px; border-radius: 20px; font-size:13px; font-weight:600;
+    padding: 10px 14px; border-radius: 20px; font-size:13.5px; font-weight:600;
+    min-height:44px; display:inline-flex; align-items:center;
   }
   .chip.active{ background: var(--accent); color:#08221B; border-color:var(--accent); }
   .chip-icon{ margin-right:5px; }
@@ -1068,7 +1062,7 @@
   <div class="field-group">
     <label class="field-label">Category order</label>
     <select class="text-input" id="categorySortInput">
-      <option value="manual">Manual (drag to reorder)</option>
+      <option value="manual">Date added</option>
       <option value="az">A → Z</option>
       <option value="za">Z → A</option>
       <option value="mostUsed">Most used first</option>
@@ -1186,7 +1180,17 @@ function pmIcon(m){ return PAYMENT_METHOD_ICONS[m] || '⚪'; }
 const ICON_PRESETS = ['🛒','💳','💵','🏦','⛽','🍔','☕','🏠','📱','🎬','✈️','🎓','💊','👕','🎁','🚗','🐾','🏋️','🍿','🧾','🎮','🐖','📶','💡'];
 const COLOR_PALETTE = ['#4FD1AE','#F2A65A','#E8636B','#6C8CF5','#C98BF0','#4FC7F2','#F2D24F','#8CE07A','#F28CC0','#B7BDCF'];
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
-function todayISO(){ const d=new Date(); return d.toISOString().slice(0,10); }
+/* Local-date helpers. IMPORTANT: never use Date#toISOString() for "today"/"this date" —
+   it converts to UTC, so anyone east of UTC (e.g. UTC+2) sees yesterday's date for a few
+   hours after midnight local time. Always read/write the LOCAL y/m/d components instead. */
+function toLocalISO(d){
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function todayISO(){ return toLocalISO(new Date()); }
+function addMonthsISO(dateStr, months){
+  const [y,m,d] = dateStr.split('-').map(Number);
+  return toLocalISO(new Date(y, (m-1)+months, d));
+}
 function fmtMoney(n){
   const sym = state.settings.currency || 'R';
   const v = (Math.round((n||0)*100)/100).toFixed(2);
@@ -1237,7 +1241,7 @@ function migrateState(){
 function saveState(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
-/* ---- Category ordering (A–Z / Z–A / most used / manual drag order) ---- */
+/* ---- Category ordering (A–Z / Z–A / most used / date added) ---- */
 function categoryUsageCount(catId){
   return state.transactions.filter(t=>t.categoryId===catId).length;
 }
@@ -1302,7 +1306,6 @@ function openCategoryPickerQuick(){
       <div class="picker-cat-item" data-cat="${cat.id}">
         <span class="icon">${cat.icon}</span>
         <span class="name">${cat.name}</span>
-        <span class="budget">${cat.budget ? fmtMoney(cat.budget) : 'No budget'}</span>
       </div>
     `).join('');
     
@@ -1373,7 +1376,6 @@ function render(){
   const grid = document.getElementById('categoryGrid');
   grid.innerHTML = '';
   let totalSpent = 0, totalBudget = 0;
-  const sortMode = state.settings.categorySortMode || 'manual';
   const sortedCats = getSortedCategories();
   if(sortedCats.length === 0){
     grid.innerHTML = '<div class="empty-state"><div class="big">🗂️</div>Add your first category to start tracking.</div>';
@@ -1394,7 +1396,6 @@ function render(){
     const barColor = over ? 'var(--danger)' : (warning ? 'var(--warn)' : cat.color);
     card.dataset.catId = cat.id;
     card.innerHTML = `
-      ${sortMode==='manual' ? '<span class="cat-drag-handle" title="Drag to reorder">⠿</span>' : ''}
       <div class="cat-main">
         <div class="cat-icon-wrap" style="background:${cat.color}22; color:${cat.color};">${cat.icon}</div>
         <div class="cat-info">
@@ -1414,7 +1415,6 @@ function render(){
     card.querySelector('.cat-edit-btn').onclick = (e)=>{ e.stopPropagation(); openCatSheet(cat.id); };
     grid.appendChild(card);
   });
-  if(sortMode==='manual') wireCategoryDrag(grid);
   const addCard = document.createElement('div');
   addCard.id = 'addCategoryCard';
   addCard.innerHTML = '<div class="plus">+</div><div>Add category</div>';
@@ -1538,61 +1538,6 @@ function renderAnalysisLearnings(segments, spendByMonth, incomeByMonth){
   wrap.innerHTML = cards.length
     ? cards.map(c=>`<div class="learning-card"><span class="learning-icon">${c.icon}</span><span class="learning-text">${c.text}</span></div>`).join('')
     : '<div class="empty-state" style="padding:20px;"><div class="big">📊</div>Capture a bit more data to see insights here.</div>';
-}
-function wireCategoryDrag(grid){
-  let dragEl = null, startY = 0, startTop = 0, dragging = false;
-  grid.querySelectorAll('.cat-drag-handle').forEach(handle=>{
-    handle.onpointerdown = (e)=>{
-      const card = handle.closest('.cat-card');
-      if(!card) return;
-      e.preventDefault();
-      dragEl = card;
-      dragging = true;
-      startY = e.clientY;
-      startTop = card.getBoundingClientRect().top;
-      card.classList.add('dragging');
-      handle.setPointerCapture(e.pointerId);
-      const onMove = (ev)=>{
-        if(!dragging) return;
-        const dy = ev.clientY - startY;
-        dragEl.style.transform = `translateY(${dy}px)`;
-        dragEl.style.position = 'relative';
-        dragEl.style.zIndex = '5';
-        const siblings = [...grid.querySelectorAll('.cat-card')].filter(c=>c!==dragEl);
-        const dragCurrentMid = dragEl.getBoundingClientRect().top + dy + dragEl.offsetHeight/2;
-        for(const sib of siblings){
-          const rect = sib.getBoundingClientRect();
-          const sibMid = rect.top + rect.height/2;
-          if(dragCurrentMid < sibMid && dragEl.nextElementSibling === sib){
-            grid.insertBefore(dragEl, sib);
-            dragEl.style.transform = 'none'; dragEl.style.position='static';
-            startY = ev.clientY; startTop = dragEl.getBoundingClientRect().top;
-            break;
-          } else if(dragCurrentMid > sibMid && sib.nextElementSibling === dragEl){
-            grid.insertBefore(sib, dragEl);
-            dragEl.style.transform = 'none'; dragEl.style.position='static';
-            startY = ev.clientY; startTop = dragEl.getBoundingClientRect().top;
-            break;
-          }
-        }
-      };
-      const onUp = (ev)=>{
-        dragging = false;
-        dragEl.classList.remove('dragging');
-        dragEl.style.transform = ''; dragEl.style.position=''; dragEl.style.zIndex='';
-        handle.releasePointerCapture(ev.pointerId);
-        document.removeEventListener('pointermove', onMove);
-        document.removeEventListener('pointerup', onUp);
-        // Persist new order (ignore the "add category" card, it has no data-cat-id)
-        const newOrder = [...grid.querySelectorAll('.cat-card[data-cat-id]')].map(c=>c.dataset.catId);
-        state.categories.sort((a,b)=> newOrder.indexOf(a.id) - newOrder.indexOf(b.id));
-        saveState();
-        dragEl = null;
-      };
-      document.addEventListener('pointermove', onMove);
-      document.addEventListener('pointerup', onUp);
-    };
-  });
 }
 /* ============================================================
    REPEAT + REMINDER DUE BANNER
@@ -1938,9 +1883,7 @@ function populatePreviousPayslip(){
   document.getElementById('psExtraComment').value = prev.extraComment || '';
   document.getElementById('psComment').value = prev.comment || '';
   // Auto-advance date by 1 month
-  const d = new Date(prev.date);
-  d.setMonth(d.getMonth() + 1);
-  document.getElementById('psDate').value = d.toISOString().slice(0,10);
+  document.getElementById('psDate').value = addMonthsISO(prev.date, 1);
   psRecalc();
   // Show brief confirmation
   const toast = document.createElement('div');
@@ -3452,7 +3395,7 @@ function exportData(){
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const stamp = new Date().toISOString().slice(0,10);
+  const stamp = todayISO();
   a.href = url;
   a.download = `budget-finance-pro-backup-${stamp}.json`;
   a.click();
