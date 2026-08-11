@@ -517,7 +517,7 @@
   <div id="overview" style="display:none;">
     <div id="summaryBar">
       <div class="summary-card income">
-        <span class="label">Income</span>
+        <span class="label">Income<span id="incomeEstimateNote" class="hidden" style="opacity:0.6; font-weight:400;"> · est.</span></span>
         <span class="value mono" id="totalIncome">R0.00</span>
       </div>
       <div class="summary-card spent">
@@ -1428,10 +1428,26 @@ function render(){
   const remCard = document.getElementById('remainingCard');
   document.getElementById('totalRemaining').textContent = totalBudget ? fmtMoney(remaining) : '—';
   remCard.classList.toggle('over', totalBudget>0 && remaining<0);
-  const totalIncome = state.income
+  let totalIncome = state.income
     .filter(inc=> isSameMonth(inc.date, viewDate) && !inc.excluded)
     .reduce((s,inc)=> s + inc.amount, 0);
+  // If this month has no income logged yet (e.g. payday hasn't hit), and we're looking at the
+  // current real month, fall back to the most recent month that does have income so the summary
+  // doesn't flash a misleading R0 for weeks - clearly marked "· est." so it's not mistaken for real.
+  let incomeIsEstimate = false;
+  const today = new Date();
+  const isCurrentMonth = viewDate.getFullYear()===today.getFullYear() && viewDate.getMonth()===today.getMonth();
+  if(totalIncome === 0 && isCurrentMonth){
+    const viewedMonthKey = monthKey(viewDate);
+    const past = state.income.filter(inc=> !inc.excluded && inc.date && inc.date.slice(0,7) < viewedMonthKey);
+    if(past.length){
+      const lastMonthKey = past.reduce((max,inc)=> inc.date.slice(0,7) > max ? inc.date.slice(0,7) : max, past[0].date.slice(0,7));
+      totalIncome = past.filter(inc=> inc.date.slice(0,7)===lastMonthKey).reduce((s,inc)=> s + inc.amount, 0);
+      incomeIsEstimate = totalIncome > 0;
+    }
+  }
   document.getElementById('totalIncome').textContent = fmtMoney(totalIncome);
+  document.getElementById('incomeEstimateNote').classList.toggle('hidden', !incomeIsEstimate);
   const net = totalIncome - totalSpent;
   document.getElementById('totalNet').textContent = fmtMoney(net);
   document.getElementById('netCard').classList.toggle('over', net<0);
