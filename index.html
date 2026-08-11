@@ -713,29 +713,32 @@
     <div class="field-group"><label class="field-label">Extra / bonus</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psExtraAmt" placeholder="0.00"></div>
   </div>
   <div class="field-group"><label class="field-label">Extra / bonus comment</label><input class="text-input" id="psExtraComment" placeholder="e.g. Annual Bonus"></div>
-  <div class="section-label">Provident fund (this payslip)</div>
+  <div class="section-label">Non-taxable company contributions</div>
   <div class="two-col">
-    <div class="field-group"><label class="field-label">Contribution</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psPfContribution" placeholder="0.00"></div>
-    <div class="field-group"><label class="field-label">%</label><input type="number" inputmode="decimal" class="text-input mono" id="psPfPct" placeholder="0.0"></div>
+    <div class="field-group"><label class="field-label">Provident fund</label><input type="number" inputmode="decimal" class="text-input mono" id="psPfContribution" placeholder="0.00"></div>
+    <div class="field-group"><label class="field-label">Provident fund %</label><input type="number" inputmode="decimal" class="text-input mono" id="psPfPct" placeholder="0.0"></div>
   </div>
-  <div class="section-label">Deductions</div>
+  <div class="two-col">
+    <div class="field-group"><label class="field-label">Medical aid (company)</label><input type="number" inputmode="decimal" class="text-input mono" id="psCompanyMedical" placeholder="0.00"></div>
+    <div class="field-group"><label class="field-label">Funeral</label><input type="number" inputmode="decimal" class="text-input mono" id="psFuneral" placeholder="0.00"></div>
+  </div>
+  <div class="section-label">Taxable deductions</div>
   <div class="two-col">
     <div class="field-group"><label class="field-label">Tax</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psTax" placeholder="0.00"></div>
     <div class="field-group"><label class="field-label">UIF</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psUif" placeholder="0.00"></div>
   </div>
   <div class="two-col">
-    <div class="field-group"><label class="field-label">Medical aid</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psMedical" placeholder="0.00"></div>
+    <div class="field-group"><label class="field-label">Medical aid (personal)</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psMedical" placeholder="0.00"></div>
     <div class="field-group"><label class="field-label">Vitality</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psVitality" placeholder="0.00"></div>
   </div>
   <div class="two-col">
-    <div class="field-group"><label class="field-label">Funeral</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psFuneral" placeholder="0.00"></div>
     <div class="field-group"><label class="field-label">Laptop</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psLaptop" placeholder="0.00"></div>
+    <div class="field-group"><label class="field-label">Cellphone</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psCellphone" placeholder="0.00"></div>
   </div>
   <div class="two-col">
-    <div class="field-group"><label class="field-label">Cellphone</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psCellphone" placeholder="0.00"></div>
     <div class="field-group"><label class="field-label">Advance</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psAdvance" placeholder="0.00"></div>
+    <div class="field-group"><label class="field-label">Other deductions</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psOtherDeductions" placeholder="0.00"></div>
   </div>
-  <div class="field-group"><label class="field-label">Other deductions</label><input type="number" inputmode="decimal" class="text-input mono ps-calc" id="psOtherDeductions" placeholder="0.00"></div>
   <div class="field-group">
     <label class="field-label">Comment</label>
     <textarea class="text-input" id="psComment" rows="2" placeholder="Optional note"></textarea>
@@ -1818,14 +1821,14 @@ function saveManualIncome(){
 const PS_NUMERIC_FIELDS = [
   'annualSalary','totalPackage','basic','hourlyRate','actualHourlyRate','hours15','hours2','standbyDays',
   'overtime15Amt','overtime2Amt','standbyAmt','extraAmt','pfContribution',
-  'tax','uif','medical','vitality','funeral','laptop','cellphone','advance','otherDeductions'
+  'tax','uif','medical','companyMedical','vitality','funeral','laptop','cellphone','advance','otherDeductions'
 ];
 const PS_FIELD_TO_INPUT = {
   annualSalary:'psAnnualSalary', totalPackage:'psTotalPackage', basic:'psBasic',
   hourlyRate:'psHourlyRate', actualHourlyRate:'psActualHourlyRate', hours15:'psHours15', hours2:'psHours2', standbyDays:'psStandbyDays',
   overtime15Amt:'psOvertime15Amt', overtime2Amt:'psOvertime2Amt', standbyAmt:'psStandbyAmt', extraAmt:'psExtraAmt',
   pfContribution:'psPfContribution', pfPct:'psPfPct',
-  tax:'psTax', uif:'psUif', medical:'psMedical', vitality:'psVitality', funeral:'psFuneral',
+  tax:'psTax', uif:'psUif', medical:'psMedical', companyMedical:'psCompanyMedical', vitality:'psVitality', funeral:'psFuneral',
   laptop:'psLaptop', cellphone:'psCellphone', advance:'psAdvance', otherDeductions:'psOtherDeductions'
 };
 function psReadForm(){
@@ -1837,7 +1840,10 @@ function psReadForm(){
 function psRecalc(){
   const v = psReadForm();
   const totalEarnings = v.basic + v.overtime15Amt + v.overtime2Amt + v.standbyAmt + v.extraAmt;
-  const totalDeductions = v.tax + v.uif + v.medical + v.vitality + v.funeral + v.laptop + v.cellphone + v.advance + v.otherDeductions;
+  // Provident fund, company medical aid and funeral are non-taxable company contributions —
+  // they come out of the cost-to-company package (Total Package -> Basic), not out of take-home
+  // pay, so they're excluded here. Only the taxable deductions reduce nett pay.
+  const totalDeductions = v.tax + v.uif + v.medical + v.vitality + v.laptop + v.cellphone + v.advance + v.otherDeductions;
   const nett = totalEarnings - totalDeductions;
   document.getElementById('psCalcEarnings').textContent = fmtMoney(totalEarnings);
   document.getElementById('psCalcDeductions').textContent = fmtMoney(totalDeductions);
