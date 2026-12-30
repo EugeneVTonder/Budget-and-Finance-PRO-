@@ -72,7 +72,7 @@
   }
   #modeSelector .mode-btn {
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
-    padding:12px 6px; text-align:center; color:var(--text-muted); font-family:'Sora';
+    padding:12px 6px; text-align:center; color:var(--text-muted); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:11.5px; font-weight:600; cursor:pointer; min-width:0;
   }
   #modeSelector .mode-btn:active { transform:scale(0.97); }
@@ -124,24 +124,6 @@
   }
   #quickAdd .mode-label:active { background:var(--surface-2); }
   #quickAdd .mode-label span { color:var(--text); font-weight:600; }
-  #quickCatPicker {
-    position:fixed; inset:0; z-index:60; background:rgba(8,9,14,0.7); backdrop-filter:blur(4px);
-    display:flex; align-items:flex-end; justify-content:center; opacity:0; pointer-events:none;
-    transition:opacity 0.2s;
-  }
-  #quickCatPicker.show { opacity:1; pointer-events:auto; }
-  #quickCatPicker .picker-sheet {
-    max-width:520px; width:100%; max-height:80vh; background:var(--surface);
-    border-top-left-radius:22px; border-top-right-radius:22px; border:1px solid var(--border); border-bottom:none;
-    padding:10px 18px calc(env(safe-area-inset-bottom,0px)+20px);
-    transform:translateY(20px); transition:transform 0.25s ease-out;
-    box-sizing:border-box;
-  }
-  #quickCatPicker.show .picker-sheet { transform:translateY(0); }
-  .picker-handle { width:36px; height:4px; background:var(--surface-3); border-radius:2px; margin:6px auto 14px; }
-  .picker-title { font-size:16px; font-weight:700; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
-  .picker-title .spacer { flex:1; }
-  .picker-close { background:none; border:none; color:var(--text-muted); font-size:20px; padding:8px; cursor:pointer; }
   .picker-cat-list { display:flex; flex-direction:column; gap:8px; max-height:50vh; overflow-y:auto; padding-bottom:8px; }
   .picker-cat-item {
     display:flex; align-items:center; gap:12px; padding:12px 14px; background:var(--surface-2);
@@ -171,20 +153,15 @@
     border:1px solid var(--border); border-radius: var(--radius-sm); padding:4px;
   }
   #viewTabs .tab-btn{
-    flex:1; background:none; border:none; color:var(--text-muted); font-family:'Sora';
+    flex:1; background:none; border:none; color:var(--text-muted); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size:13.5px; font-weight:600; padding:9px 0; border-radius:8px;
   }
   #viewTabs .tab-btn.active{ background: var(--surface-3); color:var(--text); }
-  #dueBanner{
-    margin: 0 16px 14px; background: linear-gradient(135deg, #2C2410, #241A10);
-    border:1px solid #4A3A1A; border-radius: var(--radius-sm); padding: 12px 14px;
-    font-size:13px; color: var(--warn); display:flex; flex-direction:column; gap:8px;
-  }
-  #dueBanner .due-title{ font-weight:600; }
+  #dueBanner{ margin:0 16px 14px; }
   .due-item-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .due-item-row button{
     background: var(--warn); color:#1A1206; border:none; border-radius:8px;
-    padding:5px 10px; font-size:12px; font-weight:600; font-family:'Sora';
+    padding:5px 10px; font-size:12px; font-weight:600; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .hidden{ display:none !important; }
   #incomeSection{ padding: 4px 16px 16px; display:flex; flex-direction:column; gap:10px; }
@@ -205,15 +182,15 @@
   #tfsaReminderBanner .reminder-text{ font-size:13px; color:var(--warn); }
   #tfsaReminderBanner button{
     background: var(--warn); color:#1A1206; border:none; border-radius:8px;
-    padding:7px 12px; font-size:12px; font-weight:600; font-family:'Sora'; flex-shrink:0;
+    padding:7px 12px; font-size:12px; font-weight:600; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; flex-shrink:0;
   }
   .sub-tabs{
     display:flex; gap:6px; margin: 2px 0 4px; background:var(--surface);
     border:1px solid var(--border); border-radius: var(--radius-sm); padding:4px;
   }
   .sub-tabs .sub-tab-btn{
-    flex:1; background:none; border:none; color:var(--text-muted); font-family:'Sora';
-    font-size:12.5px; font-weight:600; padding:8px 0; border-radius:8px;
+    flex:1; background:none; border:none; color:var(--text-muted); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size:12.5px; font-weight:600; padding:10px 0; border-radius:8px;
   }
   .sub-tabs .sub-tab-btn.active{ background: var(--surface-3); color:var(--text); }
   .range-select-row{ display:flex; align-items:center; gap:10px; margin: 0 0 10px; }
@@ -252,18 +229,10 @@
   .income-row .income-source{ font-size:14px; font-weight:600; }
   .income-row .income-meta{ font-size:11px; color:var(--text-muted); margin-top:2px; }
   .income-row .income-amt{ font-size:15.5px; font-weight:600; color:var(--accent); white-space:nowrap; }
-  #addIncomeCard{
-    border: 1.5px dashed var(--border); background:none; color:var(--text-muted);
-    font-size:13px; font-weight:600; font-family:'Sora'; padding:16px; border-radius:var(--radius);
-  }
-  #addTfsaCard, #addTfsaCardHistoric{
-    border: 1.5px dashed var(--border); background:none; color:var(--text-muted);
-    font-size:13px; font-weight:600; font-family:'Sora'; padding:16px; border-radius:var(--radius);
-  }
   .choice-btn{
     width:100%; display:flex; align-items:center; gap:14px; text-align:left;
     background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px; margin-bottom:10px; font-family:'Sora';
+    padding:14px; margin-bottom:10px; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .choice-btn:active{ background:var(--surface-3); }
   .choice-icon{ font-size:22px; width:40px; text-align:center; flex-shrink:0; }
@@ -359,11 +328,7 @@
   #dataRow{ padding: 0 16px 8px; display:flex; gap:10px; }
   #dataRow button{
     flex:1; background:var(--surface); border:1px solid var(--border); color:var(--text-muted);
-    border-radius: var(--radius-sm); padding:10px; font-size:12.5px; font-weight:600; font-family:'Sora';
-  }
-  #overlay{
-    position:fixed; inset:0; background:rgba(8,9,14,0.6); z-index:40;
-    backdrop-filter: blur(2px);
+    border-radius: var(--radius-sm); padding:10px; font-size:12.5px; font-weight:600; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .sheet{
     position:fixed; left:0; right:0; bottom:0; z-index:50;
@@ -394,17 +359,17 @@
   #keypad{ display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin: 10px 0 18px; }
   #keypad button{
     background: var(--surface-2); border:1px solid var(--border); color:var(--text);
-    font-family:'IBM Plex Mono'; font-size:22px; font-weight:500; border-radius: 14px;
+    font-family:'IBM Plex Mono', ui-monospace, monospace; font-size:22px; font-weight:500; border-radius: 14px;
     padding: 16px 0; transition: transform 0.05s;
     touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   }
   #keypad button:active{ transform: scale(0.94); background:var(--surface-3); }
-  #keypad button.kp-action{ color: var(--text-muted); font-family:'Sora'; font-size:16px; }
+  #keypad button.kp-action{ color: var(--text-muted); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; font-size:16px; }
   .field-group{ margin-bottom:14px; }
   .field-label{ font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; display:block; }
   .text-input, select.text-input, textarea.text-input{
     width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
-    padding: 11px 12px; border-radius: var(--radius-sm); font-family:'Sora'; font-size:14.5px;
+    padding: 11px 12px; border-radius: var(--radius-sm); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; font-size:14.5px;
   }
   textarea.text-input{ resize:vertical; min-height:44px; }
   .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
@@ -424,11 +389,11 @@
   .switch::after{ content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; background:var(--text-muted); border-radius:50%; transition: 0.15s; }
   .switch.on{ background: var(--accent-dim); }
   .switch.on::after{ transform: translateX(18px); background: var(--accent); }
-  .loc-btn{ display:flex; align-items:center; gap:8px; width:100%; justify-content:center; background:var(--surface-2); border:1px dashed var(--border); color:var(--text-muted); padding:11px; border-radius:var(--radius-sm); font-size:13px; font-family:'Sora'; }
+  .loc-btn{ display:flex; align-items:center; gap:8px; width:100%; justify-content:center; background:var(--surface-2); border:1px dashed var(--border); color:var(--text-muted); padding:11px; border-radius:var(--radius-sm); font-size:13px; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; }
   .loc-btn.got{ border-style:solid; color:var(--accent); border-color:var(--accent-dim); }
   .save-btn{
     width:100%; background: var(--accent); color:#08221B; border:none; padding:15px;
-    border-radius: var(--radius); font-size:15px; font-weight:700; font-family:'Sora'; margin-top:6px;
+    border-radius: var(--radius); font-size:15px; font-weight:700; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; margin-top:6px;
   }
   .save-btn:active{ transform: scale(0.99); }
   .delete-link{ display:block; text-align:center; color:var(--danger); font-size:13px; margin-top:14px; background:none; border:none; width:100%; padding:6px; }
@@ -468,18 +433,137 @@
   .learning-card .learning-text{ font-size:13px; line-height:1.45; color:var(--text); }
   .learning-card .learning-text b{ color:var(--accent); }
   ::-webkit-scrollbar{ display:none; }
+  /* ===== SHEETS: one shared backdrop, always directly under the top sheet ===== */
+  #sheetBackdrop{
+    position:fixed; inset:0; background:rgba(8,9,14,0.66); z-index:99; display:none;
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); touch-action:none;
+  }
+  #sheetBackdrop.show{ display:block; }
+  #tapShield{ position:fixed; inset:0; z-index:9999; display:none; touch-action:none; }
+  #tapShield.show{ display:block; }
+  .sheet .sheet-header{
+    position:sticky; top:-10px; z-index:3; background:var(--surface);
+    margin:0 -18px 12px; padding:10px 18px;
+  }
+  .sheet .sheet-title{ min-width:0; flex:1; }
+  .sheet .sheet-close{ width:44px; height:44px; flex-shrink:0; font-size:17px; margin:-4px 0; }
+  .sheet .sheet-close:active{ background:var(--surface-3); color:var(--text); }
+  .text-input, select.text-input, textarea.text-input{ font-size:16px !important; }
+  input[type=date].text-input{ -webkit-appearance:none; appearance:none; min-width:0; min-height:46px; text-align:left; }
+  input[type=date].text-input::-webkit-date-and-time-value{ text-align:left; }
+  .text-input:focus{ outline:none; border-color:var(--accent); }
+  button{ touch-action:manipulation; cursor:pointer; }
+  button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .toast{
+    position:fixed; bottom:calc(env(safe-area-inset-bottom,0px) + 32px); left:50%; transform:translateX(-50%);
+    background:var(--accent); color:#08221B; padding:12px 20px; border-radius:12px; font-weight:600; font-size:13.5px;
+    z-index:9000; pointer-events:none; width:max-content; max-width:calc(100vw - 40px); text-align:center;
+    transition:opacity 0.3s; box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  }
+  .add-btn{
+    width:100%; background:var(--accent); color:#08221B; border:none; padding:14px;
+    border-radius:var(--radius); font-size:14.5px; font-weight:700; font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .add-btn:active{ transform:scale(0.99); }
+  #pageTitle{ flex:1; font-size:19px; font-weight:700; letter-spacing:-0.2px; padding-left:4px; }
+  .stack{ display:flex; flex-direction:column; gap:10px; }
+  .stack .trend-card, .stack .pf-row, .stack .savings-account-row, .stack #savingsTotalsCard{ margin-bottom:0; }
+  #analysisPanel .trend-card{ margin-bottom:10px; }
+  #tfsaTrendChartsWrap:empty, #incomeList:empty{ display:none; }
+  /* ===== HOME ===== */
+  .home-card{ width:100%; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; }
+  .home-top{ display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+  .home-label{ font-size:11.5px; color:var(--text-muted); }
+  .home-value{ font-size:24px; font-weight:600; margin-top:2px; }
+  .home-side{ text-align:right; font-size:12.5px; color:var(--text-muted); }
+  .home-side b{ display:block; color:var(--accent); font-size:15px; font-weight:600; }
+  .home-side b.over{ color:var(--danger); }
+  .home-block{ width:100%; margin-top:20px; }
+  .home-block .section-label{ margin-top:0; }
+  .home-list{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2px 14px; }
+  #quickSeg{ width:100%; margin:14px 0 4px; }
+  #quickSeg .sub-tab-btn{ padding:11px 0; font-size:13px; }
+  .txn-ic{ width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .txn-row{ cursor:pointer; }
+  .txn-row:active{ opacity:0.6; }
+  .due-card{
+    background:linear-gradient(135deg, #2C2410, #241A10); border:1px solid #4A3A1A; border-radius:var(--radius-sm);
+    padding:12px 14px; font-size:13px; color:var(--warn); display:flex; flex-direction:column; gap:10px;
+  }
+  .due-card .due-title{ font-weight:600; }
+  .due-item-row span{ flex:1; min-width:0; }
+  .due-item-row button{ min-height:34px; padding:5px 12px; }
+  .due-item-row button.ghost{ background:none; border:1px solid #6A5426; color:var(--warn); }
+  /* ===== CATEGORY SHEET ===== */
+  #txnTabs{ margin:0 0 12px; }
+  .edit-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface-2);
+    border:1px solid var(--border); border-radius:var(--radius-sm); padding:8px 8px 8px 12px; font-size:12.5px; color:var(--text-muted);
+  }
+  .edit-bar button{ background:var(--surface-3); border:none; color:var(--text); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; font-weight:600; font-size:12.5px; border-radius:8px; padding:9px 12px; }
+  .month-step{ display:flex; align-items:center; justify-content:space-between; margin:14px 0 8px; }
+  .month-step button{ width:44px; height:44px; border-radius:50%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-size:20px; }
+  .month-step button:disabled{ opacity:0.3; }
+  .month-step .ms-label{ font-size:15px; font-weight:700; text-align:center; }
+  .month-step .ms-sub{ font-size:11.5px; color:var(--text-muted); font-weight:400; margin-top:2px; }
+  .tiles{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .tile{ background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:11px 12px; min-width:0; }
+  .tile .t-label{ font-size:11.5px; color:var(--text-muted); }
+  .tile .t-value{ font-size:17px; font-weight:600; margin-top:3px; }
+  .tile .t-sub{ font-size:11px; color:var(--text-muted); margin-top:3px; line-height:1.35; }
+  .good{ color:var(--accent) !important; } .bad{ color:var(--danger) !important; }
+  .sheet .trend-card{ background:var(--surface-2); margin-bottom:10px; }
+  .note{ font-size:12px; color:var(--text-muted); line-height:1.5; margin:8px 0; }
+  .fuel-preview{ background:var(--surface-2); border:1px solid var(--accent-dim); border-radius:var(--radius-sm); padding:10px 12px; font-size:13px; color:var(--text); margin-bottom:14px; line-height:1.5; }
+  .fuel-preview.warn{ border-color:#6A5426; color:var(--warn); }
+  .chip-row .chip{ font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .chip.dashed{ border-style:dashed; }
+  .kv-row{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .kv-row:last-child{ border-bottom:none; }
+  .kv-row > span:first-child{ color:var(--text-muted); min-width:0; }
+  .kv-row small{ display:block; font-size:11px; color:var(--text-muted); margin-top:2px; }
+  .kv-row .mono{ text-align:right; }
+  .bc-hit{ cursor:pointer; }
+  /* ===== SETTINGS ===== */
+  .set-back{ background:none; border:none; color:var(--accent); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; font-size:26px; line-height:1; width:36px; height:44px; margin:-4px 0 -4px -10px; }
+  .set-group{ background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-bottom:14px; }
+  .set-row{
+    display:flex; align-items:center; gap:12px; width:100%; min-height:58px; padding:10px 14px; background:none; border:none;
+    border-bottom:1px solid var(--border); color:var(--text); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; text-align:left;
+  }
+  .set-row:last-child{ border-bottom:none; }
+  button.set-row:active{ background:var(--surface-3); }
+  .set-ic{ font-size:19px; width:26px; text-align:center; flex-shrink:0; }
+  .set-txt{ flex:1; min-width:0; font-size:14.5px; font-weight:600; }
+  .set-txt small{ display:block; font-size:12px; font-weight:400; color:var(--text-muted); margin-top:2px; line-height:1.4; }
+  .set-chev{ color:var(--text-muted); font-size:20px; }
+  .plain-btn{
+    width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight:600; font-size:14px; padding:14px; border-radius:var(--radius-sm); margin-bottom:10px;
+  }
+  .plain-btn:active{ background:var(--surface-3); }
+  .badge{ display:inline-block; font-size:10.5px; font-weight:600; background:var(--accent-dim); color:var(--text); border-radius:6px; padding:2px 6px; margin-left:6px; vertical-align:middle; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+  .sheet .sheet-header{ max-width:none; width:calc(100% + 36px); }
+  .picker-cat-item{ width:100%; color:var(--text); font-family:'Sora', -apple-system, BlinkMacSystemFont, sans-serif; text-align:left; min-height:56px; }
+  #vehRegInput{ text-transform:uppercase; }
+  #vehRegInput::placeholder{ text-transform:none; }
+  #keypad button[data-k="."]{ font-size:26px; font-weight:700; color:var(--text); }
+  #tfsaThresholdCard .tfsa-row{ gap:10px; }
+  #tfsaThresholdCard .tfsa-row .value{ text-align:right; font-size:12.5px; }
 </style>
 </head>
 <body>
 <div id="app">
   <header id="topbar">
-    <button class="nav-btn" id="prevMonth">‹</button>
+    <div id="pageTitle">Budget PRO</div>
+    <button class="nav-btn" id="prevMonth" aria-label="Previous month">‹</button>
     <div id="monthWrap">
       <div id="monthLabel">July 2026</div>
       <div id="monthSub">Tap a category to capture spending</div>
     </div>
-    <button class="nav-btn" id="nextMonth">›</button>
-    <button class="nav-btn" id="settingsBtn">⚙</button>
+    <button class="nav-btn" id="nextMonth" aria-label="Next month">›</button>
+    <button class="nav-btn" id="settingsBtn" aria-label="Settings">⚙</button>
   </header>
   <!-- ===== MODE SELECTOR ===== -->
   <div id="modeSelector">
@@ -496,24 +580,19 @@
       Analysis
     </button>
   </div>
-  <!-- ===== QUICK ADD ===== -->
+  <!-- ===== QUICK ADD (HOME) ===== -->
   <div id="quickAdd">
-    <div class="mode-label" id="quickModeLabel">Adding to: <span>Spending</span></div>
-    <button class="big-plus" id="bigPlusBtn">+</button>
-    <div class="hint">Tap + to add a transaction<br>Tap the label above to change type</div>
-  </div>
-  <!-- ===== QUICK CATEGORY PICKER ===== -->
-  <div id="quickCatPicker">
-    <div class="picker-sheet">
-      <div class="picker-handle"></div>
-      <div class="picker-title">
-        <span id="pickerModeIcon">🛒</span>
-        <span id="pickerModeTitle">Select category</span>
-        <span class="spacer"></span>
-        <button class="picker-close" onclick="closePickerQuick()">✕</button>
-      </div>
-      <div class="picker-cat-list" id="pickerCatList"></div>
+    <div id="homeSummary" class="home-card"></div>
+    <div id="quickSeg" class="sub-tabs">
+      <button class="sub-tab-btn active" data-quick="spending">Spending</button>
+      <button class="sub-tab-btn" data-quick="income">Income</button>
+      <button class="sub-tab-btn" data-quick="savings">Savings</button>
     </div>
+    <button class="big-plus" id="bigPlusBtn" aria-label="Add entry">+</button>
+    <div class="hint" id="quickHint">Add a spending transaction</div>
+    <div id="homeDue" class="home-block hidden"></div>
+    <div id="homeBackup" class="home-block hidden"></div>
+    <div id="homeRecent" class="home-block hidden"></div>
   </div>
   <!-- ===== OVERVIEW ===== -->
   <div id="overview" style="display:none;">
@@ -543,12 +622,13 @@
     <div id="dueBanner" class="hidden"></div>
     <main id="categoryGrid"></main>
     <main id="incomeSection" class="hidden">
-      <div id="ytdCard" class="hidden"></div>
+      <button id="addIncomeCard" class="add-btn">+ Add income</button>
       <div id="incomeSubTabs" class="sub-tabs">
         <button class="sub-tab-btn active" data-incomeview="overview">Overview</button>
         <button class="sub-tab-btn" data-incomeview="historic">Historic Entries</button>
       </div>
       <div id="incomeOverviewPanel">
+        <div id="ytdCard" class="hidden"></div>
         <div class="range-select-row">
           <label class="field-label" style="margin:0;">Chart range</label>
           <select class="text-input" id="incomeRangeSelect">
@@ -560,50 +640,57 @@
           </select>
         </div>
         <div id="trendChartsWrap"></div>
-        <button id="addIncomeCard">+ Add income</button>
       </div>
       <div id="incomeHistoricPanel" class="hidden">
-        <button id="addIncomeCardHistoric">+ Add income</button>
-        <div id="incomeList"></div>
+        <div id="incomeList" class="stack"></div>
       </div>
     </main>
     <main id="tfsaSection" class="hidden">
       <div id="savingsSubTabs" class="sub-tabs">
         <button class="sub-tab-btn active" data-savingsview="overview">Overview</button>
-        <button class="sub-tab-btn" data-savingsview="pf">Provident Fund</button>
+        <button class="sub-tab-btn" data-savingsview="pf">Provident</button>
         <button class="sub-tab-btn" data-savingsview="tfsa">TFSA</button>
         <button class="sub-tab-btn" data-savingsview="accounts">Accounts</button>
       </div>
-      <div id="savingsOverviewPanel">
+      <div id="savingsOverviewPanel" class="stack">
+        <button class="add-btn" onclick="openSavingsChoiceSheet()">+ Add savings entry</button>
         <div id="savingsTotalsCard"></div>
-        <div id="savingsAccountsList"></div>
+        <div id="savingsAccountsList" class="stack"></div>
       </div>
-      <div id="savingsPfPanel" class="hidden">
-        <div id="pfSummaryCard" class="hidden"></div>
-        <button id="openPfManageBtn" class="save-btn" onclick="openPFManageSheet()">Manage provident fund entries</button>
+      <div id="savingsPfPanel" class="stack hidden">
+        <button class="add-btn" onclick="openPFEntrySheet(null)">+ Add provident fund entry</button>
+        <div id="pfSubTabs" class="sub-tabs">
+          <button class="sub-tab-btn active" data-pfview="overview">Overview</button>
+          <button class="sub-tab-btn" data-pfview="historic">Historic Entries</button>
+        </div>
+        <div id="pfOverviewPanel" class="stack">
+          <div id="pfSummaryCard" class="hidden"></div>
+          <div id="pfTrendChartWrap" class="stack"></div>
+        </div>
+        <div id="pfHistoricPanel" class="hidden">
+          <div id="pfManageList" class="stack"></div>
+        </div>
       </div>
-      <div id="savingsTfsaPanel" class="hidden">
+      <div id="savingsTfsaPanel" class="stack hidden">
+        <button id="addTfsaCard" class="add-btn">+ Add TFSA entry</button>
         <div id="tfsaReminderBanner" class="hidden"></div>
-        <div id="tfsaThresholdCard" class="hidden"></div>
-        <div id="tfsaTrendChartsWrap"></div>
         <div id="tfsaSubTabs" class="sub-tabs">
           <button class="sub-tab-btn active" data-tfsaview="overview">Overview</button>
           <button class="sub-tab-btn" data-tfsaview="historic">Historic Entries</button>
         </div>
-        <div id="tfsaOverviewPanel">
-          <button id="addTfsaCard">+ Add entry</button>
+        <div id="tfsaOverviewPanel" class="stack">
+          <div id="tfsaThresholdCard" class="hidden"></div>
+          <div id="tfsaTrendChartsWrap" class="stack"></div>
         </div>
         <div id="tfsaHistoricPanel" class="hidden">
-          <button id="addTfsaCardHistoric">+ Add entry</button>
-          <div id="tfsaList"></div>
+          <div id="tfsaList" class="stack"></div>
         </div>
       </div>
-      <div id="savingsAccountsPanel" class="hidden">
-        <button id="addSavingsAccountCard">+ Add savings account</button>
-        <div id="savingsAccountsCustomList"></div>
+      <div id="savingsAccountsPanel" class="stack hidden">
+        <button id="addSavingsAccountCard" class="add-btn">+ Add savings account</button>
+        <div id="savingsAccountsCustomList" class="stack"></div>
       </div>
     </main>
-    <input type="file" id="importFile" accept="application/json" class="hidden">
   </div><!-- end overview -->
   <!-- ===== ANALYSIS ===== -->
   <div id="analysisPanel" style="display:none; padding: 4px 16px 16px;">
@@ -625,8 +712,52 @@
     <div id="analysisIncomeSpendWrap"></div>
   </div>
 </div>
+<div id="sheetBackdrop"></div>
+<div id="tapShield"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+<!-- ============ CATEGORY PICKER ============ -->
+<div id="catPickerSheet" class="sheet hidden">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <div class="sheet-title">Select category</div>
+    <button class="sheet-close" aria-label="Close" onclick="closePickerQuick()">✕</button>
+  </div>
+  <div class="picker-cat-list" id="pickerCatList" style="max-height:none;"></div>
+</div>
+<!-- ============ SAVINGS CHOOSER ============ -->
+<div id="savingsChoiceSheet" class="sheet hidden">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <div class="sheet-title">Add savings entry</div>
+    <button class="sheet-close" aria-label="Close" onclick="closeSavingsChoiceSheet()">✕</button>
+  </div>
+  <div id="savingsChoiceList"></div>
+</div>
+<!-- ============ VEHICLE SHEET ============ -->
+<div id="vehicleSheet" class="sheet hidden">
+  <div class="sheet-handle"></div>
+  <div class="sheet-header">
+    <div class="sheet-title" id="vehicleSheetTitle">Add vehicle</div>
+    <button class="sheet-close" aria-label="Close" onclick="closeVehicleSheet()">✕</button>
+  </div>
+  <div class="field-group">
+    <label class="field-label">Registration number</label>
+    <input class="text-input mono" id="vehRegInput" placeholder="e.g. ABC 123 EC" autocapitalize="characters" autocorrect="off" spellcheck="false">
+  </div>
+  <div class="field-group">
+    <label class="field-label">Nickname (optional)</label>
+    <input class="text-input" id="vehNameInput" placeholder="e.g. Polo, Bakkie">
+  </div>
+  <div class="field-group" style="background:var(--surface-2); border-radius:var(--radius-sm); padding:4px 12px;">
+    <div class="toggle-row">
+      <div><div class="toggle-label">Default vehicle</div><div class="toggle-sub">Selected for you on fuel and car spending</div></div>
+      <button class="switch" id="vehDefaultToggle" aria-label="Default vehicle" onclick="toggleSwitch('vehDefaultToggle')"></button>
+    </div>
+  </div>
+  <button class="save-btn" onclick="saveVehicle()">Save vehicle</button>
+  <button class="delete-link hidden" id="removeVehicleBtn" onclick="removeVehicle()">Remove vehicle</button>
+</div>
 <!-- ============ INCOME CHOOSER SHEET ============ -->
-<div id="overlayIncomeChoice" class="hidden" onclick="closeIncomeChoiceSheet()"></div>
 <div id="incomeChoiceSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -643,7 +774,6 @@
   </button>
 </div>
 <!-- ============ MANUAL INCOME SHEET ============ -->
-<div id="overlayIncomeManual" class="hidden" onclick="closeManualIncomeSheet()"></div>
 <div id="incomeManualSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -673,7 +803,6 @@
   <button class="delete-link hidden" id="deleteManualIncomeBtn" onclick="deleteIncomeEntry()">Delete entry</button>
 </div>
 <!-- ============ PAYSLIP SHEET ============ -->
-<div id="overlayPayslip" class="hidden" onclick="closePayslipSheet()"></div>
 <div id="payslipSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -754,7 +883,6 @@
   <button class="delete-link hidden" id="deletePayslipBtn" onclick="deleteIncomeEntry()">Delete entry</button>
 </div>
 <!-- ============ BULK IMPORT SHEET ============ -->
-<div id="overlayBulkImport" class="hidden" onclick="closeBulkImportSheet()"></div>
 <div id="bulkImportSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -822,20 +950,7 @@
     <button class="delete-link" onclick="backToBulkStepCatOrStep2()">Back</button>
   </div>
 </div>
-<!-- ============ PROVIDENT FUND MANAGE SHEET ============ -->
-<div id="overlayPFManage" class="hidden" onclick="closePFManageSheet()"></div>
-<div id="pfManageSheet" class="sheet hidden">
-  <div class="sheet-handle"></div>
-  <div class="sheet-header">
-    <div class="sheet-title">Provident fund</div>
-    <button class="sheet-close" onclick="closePFManageSheet()">✕</button>
-  </div>
-  <div id="pfTrendChartWrap"></div>
-  <div id="pfManageList"></div>
-  <button class="save-btn" onclick="openPFEntrySheet(null)">+ Add entry</button>
-</div>
 <!-- ============ PROVIDENT FUND ENTRY SHEET ============ -->
-<div id="overlayPFEntry" class="hidden" onclick="closePFEntrySheet()"></div>
 <div id="pfEntrySheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -871,7 +986,6 @@
   <button class="delete-link hidden" id="deletePFEntryBtn" onclick="deletePFEntry()">Delete entry</button>
 </div>
 <!-- ============ TFSA ENTRY SHEET ============ -->
-<div id="overlayTfsaEntry" class="hidden" onclick="closeTfsaEntrySheet()"></div>
 <div id="tfsaEntrySheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -895,7 +1009,6 @@
   <button class="delete-link hidden" id="deleteTfsaEntryBtn" onclick="deleteTfsaEntry()">Delete entry</button>
 </div>
 <!-- ============ SAVINGS ACCOUNT (create/edit) SHEET ============ -->
-<div id="overlaySavingsAccount" class="hidden" onclick="closeSavingsAccountEditSheet()"></div>
 <div id="savingsAccountEditSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -916,7 +1029,6 @@
   <button class="delete-link hidden" id="deleteSavingsAccountBtn" onclick="deleteSavingsAccount()">Delete account (and all its entries)</button>
 </div>
 <!-- ============ SAVINGS ACCOUNT DETAIL SHEET ============ -->
-<div id="overlaySavingsDetail" class="hidden" onclick="closeSavingsAccountDetailSheet()"></div>
 <div id="savingsAccountDetailSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -932,11 +1044,10 @@
   <div id="savingsDetailList" style="margin-top:14px;"></div>
 </div>
 <!-- ============ SAVINGS ENTRY SHEET ============ -->
-<div id="overlaySavingsEntry" class="hidden" onclick="closeSavingsEntrySheet()"></div>
 <div id="savingsEntrySheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
-    <div class="sheet-title">Savings entry</div>
+    <div class="sheet-title" id="savingsEntryTitle">Savings entry</div>
     <button class="sheet-close" onclick="closeSavingsEntrySheet()">✕</button>
   </div>
   <div class="field-group">
@@ -954,61 +1065,76 @@
   <button class="save-btn" onclick="saveSavingsEntry()">Save entry</button>
   <button class="delete-link hidden" id="deleteSavingsEntryBtn" onclick="deleteSavingsEntry()">Delete entry</button>
 </div>
-<!-- ============ TRANSACTION SHEET ============ -->
-<div id="overlayTxn" class="hidden" onclick="closeTxnSheet()"></div>
+<!-- ============ TRANSACTION / CATEGORY SHEET ============ -->
 <div id="txnSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
     <div class="sheet-title" id="txnSheetTitle"><span id="txnCatIcon"></span> <span id="txnCatName"></span></div>
-    <button class="sheet-close" onclick="closeTxnSheet()">✕</button>
+    <button class="sheet-close" aria-label="Close" onclick="closeTxnSheet()">✕</button>
   </div>
-  <div id="amountDisplay">
-    <span class="amt-currency mono" id="amtCurrencySymbol">R</span><span class="amt-value mono" id="amtValue">0.00</span>
-    <hr class="receipt-rule">
+  <div id="txnTabs" class="sub-tabs">
+    <button class="sub-tab-btn active" data-txntab="add">Add new</button>
+    <button class="sub-tab-btn" data-txntab="history">Historic</button>
+    <button class="sub-tab-btn hidden" data-txntab="insights">Insights</button>
   </div>
-  <div id="keypad">
-    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-    <button data-k="." class="kp-action">.</button><button data-k="0">0</button><button data-k="back" class="kp-action">⌫</button>
-  </div>
-  <div class="field-group">
-    <label class="field-label">Date</label>
-    <input type="date" class="text-input" id="txnDate">
-  </div>
-  <div class="field-group">
-    <label class="field-label">Payment method</label>
-    <div class="chip-row" id="paymentChips"></div>
-  </div>
-  <div id="customFieldsWrap"></div>
-  <div class="field-group">
-    <label class="field-label">Comment</label>
-    <textarea class="text-input" id="txnComment" rows="2" placeholder="What was this for?"></textarea>
-  </div>
-  <div class="field-group">
-    <button class="loc-btn" id="locBtn" onclick="captureLocation()">📍 Add location</button>
-  </div>
-  <div class="field-group" style="background:var(--surface-2); border-radius:var(--radius-sm); padding:4px 12px;">
-    <div class="toggle-row">
-      <div><div class="toggle-label">Repeat monthly</div><div class="toggle-sub">Reminds you to capture again next month</div></div>
-      <button class="switch" id="repeatToggle" onclick="toggleSwitch('repeatToggle')"></button>
+  <div id="txnPanel_add">
+    <div id="txnEditBar" class="edit-bar hidden"><span id="txnEditText"></span><button onclick="cancelTxnEdit()">Cancel edit</button></div>
+    <div id="amountDisplay">
+      <span class="amt-currency mono" id="amtCurrencySymbol">R</span><span class="amt-value mono" id="amtValue">0.00</span>
+      <hr class="receipt-rule">
     </div>
-    <div class="toggle-row">
-      <div><div class="toggle-label">Exclude from reporting</div><div class="toggle-sub">Still saved, hidden from totals</div></div>
-      <button class="switch" id="excludeToggle" onclick="toggleSwitch('excludeToggle')"></button>
+    <div id="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="." class="kp-action">.</button><button data-k="0">0</button><button data-k="back" class="kp-action" aria-label="Delete digit">⌫</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Date</label>
+      <input type="date" class="text-input" id="txnDate">
+    </div>
+    <div class="field-group hidden" id="vehicleWrap">
+      <label class="field-label">Vehicle</label>
+      <div class="chip-row" id="vehicleChips"></div>
+    </div>
+    <div id="customFieldsWrap"></div>
+    <div id="fuelPreview" class="fuel-preview hidden"></div>
+    <div class="field-group">
+      <label class="field-label">Payment method</label>
+      <div class="chip-row" id="paymentChips"></div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Comment</label>
+      <textarea class="text-input" id="txnComment" rows="2" placeholder="What was this for?"></textarea>
+    </div>
+    <div class="field-group">
+      <button class="loc-btn" id="locBtn" onclick="captureLocation()">📍 Add location</button>
+    </div>
+    <div class="field-group" style="background:var(--surface-2); border-radius:var(--radius-sm); padding:4px 12px;">
+      <div class="toggle-row">
+        <div><div class="toggle-label">Repeat monthly</div><div class="toggle-sub">Reminds you to capture again next month</div></div>
+        <button class="switch" id="repeatToggle" aria-label="Repeat monthly" onclick="toggleSwitch('repeatToggle')"></button>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-label">Exclude from reporting</div><div class="toggle-sub">Still saved, hidden from totals</div></div>
+        <button class="switch" id="excludeToggle" aria-label="Exclude from reporting" onclick="toggleSwitch('excludeToggle')"></button>
+      </div>
+    </div>
+    <div class="field-group" id="reminderWrap">
+      <label class="field-label">Remind me on (optional)</label>
+      <input type="date" class="text-input" id="reminderDate">
+    </div>
+    <button class="save-btn" id="saveTxnBtn" onclick="saveTransaction()">Save transaction</button>
+    <button class="delete-link hidden" id="deleteTxnBtn" onclick="deleteTransaction()">Delete transaction</button>
+    <div id="txnRecentWrap">
+      <div class="section-label">Recent in this category</div>
+      <div id="txnHistory"></div>
     </div>
   </div>
-  <div class="field-group" id="reminderWrap">
-    <label class="field-label">Remind me on (next month)</label>
-    <input type="date" class="text-input" id="reminderDate">
-  </div>
-  <button class="save-btn" onclick="saveTransaction()">Save transaction</button>
-  <button class="delete-link hidden" id="deleteTxnBtn" onclick="deleteTransaction()">Delete transaction</button>
-  <div class="section-label">Recent in this category</div>
-  <div id="txnHistory"></div>
+  <div id="txnPanel_history" class="hidden"></div>
+  <div id="txnPanel_insights" class="hidden"></div>
 </div>
 <!-- ============ CATEGORY EDITOR SHEET ============ -->
-<div id="overlayCat" class="hidden" onclick="closeCatSheet()"></div>
 <div id="catSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
@@ -1025,7 +1151,7 @@
     <div class="icon-grid" id="catIconGrid"></div>
   </div>
   <div class="field-group">
-    <label class="field-label">Color</label>
+    <label class="field-label">Colour</label>
     <div class="swatch-row" id="colorSwatches"></div>
   </div>
   <div class="field-group">
@@ -1048,174 +1174,266 @@
     <label class="field-label">Custom field 2 (optional)</label>
     <input class="text-input" id="catField2" placeholder="e.g. Litres">
   </div>
+  <div class="field-group">
+    <label class="field-label">Vehicle tracking</label>
+    <select class="text-input" id="catVehicleMode" onchange="syncCatVehicleUI(true)">
+      <option value="none">Off</option>
+      <option value="fuel">Fuel: km/l and rand per litre</option>
+      <option value="vehicle">Other car spending: registration only</option>
+    </select>
+  </div>
+  <div id="catVehicleOpts" class="hidden">
+    <div class="field-group">
+      <label class="field-label">Default vehicle for this category</label>
+      <select class="text-input" id="catDefaultVehicle"></select>
+      <button class="plain-btn" style="margin:8px 0 0;" onclick="openVehicleSheet(null)">+ Add vehicle</button>
+    </div>
+    <div class="field-group" id="catKmModeWrap">
+      <label class="field-label">What do you enter for kilometres?</label>
+      <select class="text-input" id="catKmMode">
+        <option value="auto">Work it out from my entries</option>
+        <option value="odo">Odometer reading (total on the clock)</option>
+        <option value="trip">Trip distance since last fill-up</option>
+      </select>
+    </div>
+  </div>
   <button class="save-btn" onclick="saveCategory()">Save category</button>
   <button class="delete-link hidden" id="deleteCatBtn" onclick="deleteCategory()">Delete category</button>
 </div>
 <!-- ============ SETTINGS SHEET ============ -->
-<div id="overlaySettings" class="hidden" onclick="closeSettingsSheet()"></div>
 <div id="settingsSheet" class="sheet hidden">
   <div class="sheet-handle"></div>
   <div class="sheet-header">
-    <div class="sheet-title">Settings</div>
-    <button class="sheet-close" onclick="closeSettingsSheet()">✕</button>
+    <button class="set-back hidden" id="settingsBack" aria-label="Back" onclick="showSettingsPage('main')">‹</button>
+    <div class="sheet-title" id="settingsTitle">Settings</div>
+    <button class="sheet-close" aria-label="Close" onclick="closeSettingsSheet()">✕</button>
   </div>
-  <div class="section-label">General</div>
-  <div class="field-group">
-    <label class="field-label">Currency symbol</label>
-    <input class="text-input" id="currencyInput" placeholder="R">
-  </div>
-  <div class="field-group">
-    <label class="field-label">Category order</label>
-    <select class="text-input" id="categorySortInput">
-      <option value="manual">Date added</option>
-      <option value="az">A → Z</option>
-      <option value="za">Z → A</option>
-      <option value="mostUsed">Most used first</option>
-    </select>
-  </div>
-  <div class="field-group">
-    <label class="field-label">Tax year starts</label>
-    <select class="text-input" id="taxYearStartInput">
-      <option value="1">January</option>
-      <option value="2">February</option>
-      <option value="3" selected>March</option>
-      <option value="4">April</option>
-      <option value="5">May</option>
-      <option value="6">June</option>
-      <option value="7">July</option>
-      <option value="8">August</option>
-      <option value="9">September</option>
-      <option value="10">October</option>
-      <option value="11">November</option>
-      <option value="12">December</option>
-    </select>
-  </div>
-  <div class="field-group">
-    <button class="loc-btn" id="notifBtn" onclick="requestNotifPermission()">🔔 Enable capture reminders</button>
-  </div>
-  <!-- ===== PROVIDENT FUND SECTION ===== -->
-  <div class="settings-section">
-    <div class="settings-section-header">
-      <span class="settings-section-title">🏦 Provident Fund</span>
-      <button class="switch on" id="sectionToggle_pf" onclick="toggleSettingsSection('pf')"></button>
+  <div class="set-page" data-page="main">
+    <div class="set-group">
+      <button class="set-row" onclick="showSettingsPage('general')"><span class="set-ic">⚙️</span><span class="set-txt">General<small id="setSub_general"></small></span><span class="set-chev">›</span></button>
+      <div class="set-row"><span class="set-ic">🔔</span><span class="set-txt">Capture reminders<small>Show what is due when you open the app</small></span><button class="switch" id="remindersToggle" aria-label="Capture reminders" onclick="toggleSwitch('remindersToggle');commitSettings()"></button></div>
+      <button class="set-row" onclick="showSettingsPage('vehicles')"><span class="set-ic">🚗</span><span class="set-txt">Vehicles<small id="setSub_vehicles"></small></span><span class="set-chev">›</span></button>
     </div>
-    <div class="settings-section-body" id="sectionBody_pf">
+    <div class="set-group">
+      <button class="set-row" onclick="showSettingsPage('pf')"><span class="set-ic">🏦</span><span class="set-txt">Provident fund<small id="setSub_pf"></small></span><span class="set-chev">›</span></button>
+      <button class="set-row" onclick="showSettingsPage('tfsa')"><span class="set-ic">📈</span><span class="set-txt">TFSA<small id="setSub_tfsa"></small></span><span class="set-chev">›</span></button>
+      <button class="set-row" onclick="showSettingsPage('savingsAccounts')"><span class="set-ic">💰</span><span class="set-txt">Savings accounts<small id="setSub_savingsAccounts"></small></span><span class="set-chev">›</span></button>
+    </div>
+    <div class="set-group">
+      <button class="set-row" onclick="showSettingsPage('import')"><span class="set-ic">📥</span><span class="set-txt">Import history<small>Expenses, payslips, TFSA, provident fund</small></span><span class="set-chev">›</span></button>
+      <button class="set-row" onclick="showSettingsPage('backup')"><span class="set-ic">☁️</span><span class="set-txt">Backup and export<small id="setSub_backup"></small></span><span class="set-chev">›</span></button>
+      <button class="set-row" onclick="showSettingsPage('about')"><span class="set-ic">ℹ️</span><span class="set-txt">About</span><span class="set-chev">›</span></button>
+    </div>
+  </div>
+  <div class="set-page hidden" data-page="general" data-title="General">
+    <div class="field-group">
+      <label class="field-label">Currency symbol</label>
+      <input class="text-input" id="currencyInput" placeholder="R">
+    </div>
+    <div class="field-group">
+      <label class="field-label">Category order</label>
+      <select class="text-input" id="categorySortInput">
+        <option value="manual">Date added</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+        <option value="mostUsed">Most used first</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Tax year starts</label>
+      <select class="text-input" id="taxYearStartInput">
+        <option value="1">January</option><option value="2">February</option><option value="3" selected>March</option>
+        <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+        <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+      </select>
+    </div>
+  </div>
+  <div class="set-page hidden" data-page="vehicles" data-title="Vehicles">
+    <div id="vehiclesList"></div>
+    <button class="add-btn" onclick="openVehicleSheet(null)">+ Add vehicle</button>
+    <div class="note">Vehicles appear on any category with vehicle tracking turned on. To turn it on, tap ✎ next to the category in Breakdown.</div>
+  </div>
+  <div class="set-page hidden" data-page="pf" data-title="Provident fund">
+    <div class="set-group"><div class="set-row"><span class="set-txt">Show provident fund</span><button class="switch on" id="sectionToggle_pf" aria-label="Show provident fund" onclick="toggleSettingsSection('pf')"></button></div></div>
+    <div id="sectionBody_pf">
       <div class="field-group">
-        <label class="field-label">Default provident fund contribution %</label>
+        <label class="field-label">Default contribution %</label>
         <input type="number" inputmode="decimal" class="text-input" id="pfDefaultPctInput" placeholder="7.5">
       </div>
     </div>
   </div>
-  <!-- ===== TFSA SECTION ===== -->
-  <div class="settings-section">
-    <div class="settings-section-header">
-      <span class="settings-section-title">📈 TFSA</span>
-      <button class="switch on" id="sectionToggle_tfsa" onclick="toggleSettingsSection('tfsa')"></button>
-    </div>
-    <div class="settings-section-body" id="sectionBody_tfsa">
+  <div class="set-page hidden" data-page="tfsa" data-title="TFSA">
+    <div class="set-group"><div class="set-row"><span class="set-txt">Show TFSA</span><button class="switch on" id="sectionToggle_tfsa" aria-label="Show TFSA" onclick="toggleSettingsSection('tfsa')"></button></div></div>
+    <div id="sectionBody_tfsa">
+      <div class="set-group"><div class="set-row"><span class="set-txt">Accessible in an emergency<small>Used for the totals on the Savings tab</small></span><button class="switch on" id="tfsaTouchableToggle" aria-label="TFSA accessible in an emergency" onclick="toggleSwitch('tfsaTouchableToggle');commitSettings()"></button></div></div>
       <div class="field-group">
-        <label class="field-label">TFSA annual contribution threshold</label>
-        <input type="number" inputmode="decimal" class="text-input" id="tfsaThresholdInput" placeholder="48000">
+        <label class="field-label">Annual contribution limit</label>
+        <input type="number" inputmode="decimal" class="text-input" id="tfsaThresholdInput" placeholder="46000">
       </div>
       <div class="field-group">
-        <label class="field-label">TFSA lifetime contribution threshold</label>
+        <label class="field-label">Lifetime contribution limit</label>
         <input type="number" inputmode="decimal" class="text-input" id="tfsaLifetimeThresholdInput" placeholder="500000">
       </div>
       <div class="field-group">
-        <label class="field-label">TFSA recurring monthly contribution</label>
+        <label class="field-label">Monthly debit order (leave empty for none)</label>
         <input type="number" inputmode="decimal" class="text-input" id="tfsaRecurringInput" placeholder="500">
       </div>
-      <div class="field-group" style="background:var(--surface-2); border-radius:var(--radius-sm); padding:4px 12px;">
-        <div class="toggle-row">
-          <div><div class="toggle-label">TFSA accessible in an emergency</div><div class="toggle-sub">Used for the Savings tab liquidity totals</div></div>
-          <button class="switch on" id="tfsaTouchableToggle" onclick="toggleSwitch('tfsaTouchableToggle')"></button>
-        </div>
-      </div>
     </div>
   </div>
-  <!-- ===== SAVINGS ACCOUNTS SECTION ===== -->
-  <div class="settings-section">
-    <div class="settings-section-header">
-      <span class="settings-section-title">💰 Savings Accounts</span>
-      <button class="switch on" id="sectionToggle_savingsAccounts" onclick="toggleSettingsSection('savingsAccounts')"></button>
+  <div class="set-page hidden" data-page="savingsAccounts" data-title="Savings accounts">
+    <div class="set-group"><div class="set-row"><span class="set-txt">Show savings accounts</span><button class="switch on" id="sectionToggle_savingsAccounts" aria-label="Show savings accounts" onclick="toggleSettingsSection('savingsAccounts')"></button></div></div>
+    <div id="sectionBody_savingsAccounts"><div class="note">Track extra savings or investment accounts next to your provident fund and TFSA.</div></div>
+  </div>
+  <div class="set-page hidden" data-page="import" data-title="Import history">
+    <div class="note" style="margin-top:0;">Bring in history from a spreadsheet. You normally do this once for each type.</div>
+    <div class="set-group">
+      <button class="set-row" onclick="openBulkImportSheet('transactions')"><span class="set-ic">🛒</span><span class="set-txt">Expenses</span><span class="set-chev">›</span></button>
+      <button class="set-row" onclick="openBulkImportSheet('payslip')"><span class="set-ic">📄</span><span class="set-txt">Income and payslips</span><span class="set-chev">›</span></button>
+      <button class="set-row" id="importRow_tfsa" onclick="openBulkImportSheet('tfsa')"><span class="set-ic">📈</span><span class="set-txt">TFSA</span><span class="set-chev">›</span></button>
+      <button class="set-row" id="importRow_pf" onclick="openBulkImportSheet('pf')"><span class="set-ic">🏦</span><span class="set-txt">Provident fund</span><span class="set-chev">›</span></button>
     </div>
-    <div class="settings-section-body" id="sectionBody_savingsAccounts">
-      <div style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
-        Track extra savings or investment accounts alongside your provident fund and TFSA.
-      </div>
-    </div>
   </div>
-  <div class="section-label">Data Import</div>
-  <div style="font-size:12.5px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
-    Bring in history from a spreadsheet — a once-off action per data type.
+  <div class="set-page hidden" data-page="backup" data-title="Backup and export">
+    <div class="note" style="margin-top:0;">Your data is stored only on this device. Save a backup to iCloud Drive regularly so that you can restore it on this phone or another one.</div>
+    <button class="add-btn" style="margin-bottom:10px;" onclick="exportData()">Save a backup</button>
+    <button class="plain-btn" onclick="document.getElementById('importFile').click()">Restore from a backup</button>
+    <div class="note">Restoring replaces everything currently in the app.</div>
+    <div class="section-label">Spreadsheet</div>
+    <button class="plain-btn" onclick="exportCSV()">Export expenses as CSV</button>
   </div>
-  <div class="field-group">
-    <button class="loc-btn" onclick="openBulkImportSheet('transactions')">📥 Import expense history</button>
-  </div>
-  <div class="field-group" id="importRow_payslip">
-    <button class="loc-btn" onclick="openBulkImportSheet('payslip')">📥 Import income / payslip history</button>
-  </div>
-  <div class="field-group" id="importRow_tfsa">
-    <button class="loc-btn" onclick="openBulkImportSheet('tfsa')">📥 Import TFSA history</button>
-  </div>
-  <div class="field-group" id="importRow_pf">
-    <button class="loc-btn" onclick="openBulkImportSheet('pf')">📥 Import provident fund history</button>
-  </div>
-  <div class="section-label">Backup</div>
-  <div style="font-size:12.5px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">
-    Export saves a file you can drop into an iCloud Drive folder to keep across devices. Import loads a backup file back in — this replaces all current data.
-  </div>
-  <div id="dataRow" style="padding:0;">
-    <button id="exportBtn2" onclick="exportData()">⬇ Export backup</button>
-    <button id="importBtn2" onclick="document.getElementById('importFile').click()">⬆ Import backup</button>
-  </div>
-  <div class="section-label">About</div>
-  <div style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
-    Budget and Finance PRO — Phase 1 (core budget tracker). Data is stored on this device only, in this browser. Income/payslip capture and investment tracking arrive in later phases.
+  <div class="set-page hidden" data-page="about" data-title="About">
+    <div class="note" style="margin-top:0;">Budget and Finance PRO, version 2.1.<br><span id="offlineStatus">Offline mode: checking…</span><br>Your data stays in this browser on this device. If you use "Add location", your coordinates are sent to OpenStreetMap to look up the place name.</div>
   </div>
 </div>
 <script>
 /* ============================================================
-   BODY SCROLL LOCK (mobile sheet stability)
-   While any bottom sheet is open, the background page must not be able to
-   scroll. Without this, iOS Safari's native date-picker / keyboard triggers
-   a viewport reflow that shifts the fixed sheet mid-touch, causing taps to
-   land on the wrong button (e.g. ⌫ registering as 0) and the layout to look
-   "broken" while a sheet is open. This watches every overlay/sheet toggle
-   generically (rather than editing every open/close function) and locks or
-   unlocks background scrolling accordingly.
+   SHEET MANAGER
+   Every pop-up goes through openSheet/closeSheet. They share one full-screen
+   backdrop that always sits directly under the top sheet, so nothing behind it
+   can be tapped. A short tap shield after each open or close swallows double taps.
    ============================================================ */
-(function(){
-  let locked = false, savedY = 0;
-  function anySheetOpen(){
-    return !!document.querySelector('[id^="overlay"]:not(.hidden)');
-  }
-  function lock(){
-    if(locked) return;
-    locked = true;
-    savedY = window.scrollY || window.pageYOffset || 0;
-    document.body.style.position = 'fixed';
-    document.body.style.top = (-savedY) + 'px';
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-  }
-  function unlock(){
-    if(!locked) return;
-    locked = false;
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    window.scrollTo(0, savedY);
-  }
-  function sync(){
-    if(anySheetOpen()) lock(); else unlock();
-  }
-  new MutationObserver(sync).observe(document.documentElement, { attributes:true, attributeFilter:['class'], subtree:true });
-  document.addEventListener('DOMContentLoaded', sync);
-})();
+const sheetStack = [];
+const SHEET_CLOSERS = {
+  catPickerSheet:'closePickerQuick', savingsChoiceSheet:'closeSavingsChoiceSheet', vehicleSheet:'closeVehicleSheet',
+  incomeChoiceSheet:'closeIncomeChoiceSheet', incomeManualSheet:'closeManualIncomeSheet', payslipSheet:'closePayslipSheet',
+  bulkImportSheet:'closeBulkImportSheet', pfEntrySheet:'closePFEntrySheet', tfsaEntrySheet:'closeTfsaEntrySheet',
+  savingsAccountEditSheet:'closeSavingsAccountEditSheet', savingsAccountDetailSheet:'closeSavingsAccountDetailSheet',
+  savingsEntrySheet:'closeSavingsEntrySheet', txnSheet:'closeTxnSheet', catSheet:'closeCatSheet', settingsSheet:'closeSettingsSheet'
+};
+let scrollLocked = false, savedScrollY = 0, shieldTimer = null;
+function sheetIsOpen(id){ return sheetStack.includes(id); }
+function shieldTaps(ms){
+  const s = document.getElementById('tapShield');
+  s.classList.add('show');
+  clearTimeout(shieldTimer);
+  shieldTimer = setTimeout(()=> s.classList.remove('show'), ms);
+}
+function layoutSheets(){
+  sheetStack.forEach((id,i)=>{ document.getElementById(id).style.zIndex = 100 + i*10; });
+  const bd = document.getElementById('sheetBackdrop');
+  bd.classList.toggle('show', sheetStack.length>0);
+  bd.style.zIndex = 100 + (sheetStack.length-1)*10 - 1;
+  // Lock page scrolling while a sheet is open (stops iOS shifting the sheet when the keyboard
+  // or date picker appears). Unlocking waits a moment in case another sheet opens straight away.
+  if(sheetStack.length) lockScroll(); else setTimeout(()=>{ if(!sheetStack.length) unlockScroll(); }, 0);
+}
+function lockScroll(){
+  if(scrollLocked) return;
+  scrollLocked = true;
+  savedScrollY = window.scrollY || 0;
+  Object.assign(document.body.style, { position:'fixed', top:(-savedScrollY)+'px', left:'0', right:'0', width:'100%' });
+}
+function unlockScroll(){
+  if(!scrollLocked) return;
+  scrollLocked = false;
+  Object.assign(document.body.style, { position:'', top:'', left:'', right:'', width:'' });
+  window.scrollTo(0, savedScrollY);
+}
+function openSheet(id){
+  const el = document.getElementById(id);
+  const at = sheetStack.indexOf(id);
+  if(at !== -1) sheetStack.splice(at,1);
+  sheetStack.push(id);
+  delete el.dataset.dirty;
+  el.classList.remove('hidden');
+  if(at === -1) el.scrollTop = 0;
+  layoutSheets();
+  shieldTaps(200);
+}
+function closeSheet(id){
+  const at = sheetStack.indexOf(id);
+  if(at === -1) return;
+  sheetStack.splice(at,1);
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  document.getElementById(id).classList.add('hidden');
+  layoutSheets();
+  shieldTaps(350);
+}
+function closeTopSheet(){
+  const top = sheetStack[sheetStack.length-1];
+  if(top) window[SHEET_CLOSERS[top]]();
+}
+// Tapping outside closes the sheet, unless something has been typed into it.
+document.getElementById('sheetBackdrop').onclick = ()=>{
+  const top = sheetStack[sheetStack.length-1];
+  if(!top) return;
+  if(document.getElementById(top).dataset.dirty){ showToast('Tap ✕ to close without saving'); return; }
+  closeTopSheet();
+};
+document.addEventListener('input', e=>{ const s = e.target.closest && e.target.closest('.sheet'); if(s && s.id!=='settingsSheet') s.dataset.dirty = '1'; });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeTopSheet(); });
+function showToast(msg){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.setAttribute('role','status'); t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(), 300); }, 2200);
+}
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(iso){
+  const p = String(iso||'').split('-').map(Number);
+  return (p.length===3 && p[1]>=1 && p[1]<=12) ? `${p[2]} ${MONTHS_SHORT[p[1]-1]} ${p[0]}` : esc(iso);
+}
+function monthName(key){ const [y,m] = key.split('-').map(Number); return MONTHS_LONG[m-1]+' '+y; }
+function addMonthsKey(key, n){ const [y,m] = key.split('-').map(Number); const d = new Date(y, m-1+n, 1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function fmtNum(n, dec){ const p = n.toFixed(dec).split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return p.join('.'); }
+// Reads "38,5", "38.5", "45 230" and "45,230". The iPhone keypad gives a comma in the South African region.
+function readNum(str, commaIsThousands){
+  let s = String(str==null?'':str).replace(/[\s\u00a0\u202f]/g,'').replace(/[^0-9.,\-]/g,'');
+  if(s.includes(',') && s.includes('.')) s = s.lastIndexOf(',')>s.lastIndexOf('.') ? s.replace(/\./g,'').replace(',','.') : s.replace(/,/g,'');
+  else if(s.includes(',')) s = (commaIsThousands && /^-?\d{1,3}(,\d{3})+$/.test(s)) || (s.match(/,/g).length>1) ? s.replace(/,/g,'') : s.replace(',','.');
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : n;
+}
+/* Which of a category's custom fields hold kilometres and litres, judged by their names */
+function fuelIdx(cat){
+  const f = (cat && cat.fields) || [];
+  const l = f.findIndex(x=> /lit(re|er)|\bltr|^l$/i.test((x||'').trim()));
+  const km = f.findIndex((x,i)=> i!==l && /mile|milage|km|kilo|odo/i.test(x||''));
+  return { km, l };
+}
+/* Text built from the custom fields, used when the comment is left empty */
+function autoComment(cat, values){
+  if(!cat || !values) return '';
+  const ix = fuelIdx(cat);
+  return (cat.fields||[]).map((label,i)=>{
+    const v = String(values[i]==null?'':values[i]).trim();
+    if(!label || !v) return '';
+    const n = readNum(v, i===ix.km);
+    if(i===ix.km && n>0) return fmtNum(n, Number.isInteger(n)?0:1)+' km';
+    if(i===ix.l && n>0) return String(Math.round(n*100)/100)+' L';
+    return `${label}: ${v}`;
+  }).filter(Boolean).join(' · ');
+}
+function txnLabel(t){
+  return (t.comment||'').trim() || autoComment(state.categories.find(c=>c.id===t.categoryId), t.customValues) || '(no comment)';
+}
 /* ============================================================
    STATE
    ============================================================ */
@@ -1235,14 +1453,15 @@ function toLocalISO(d){
 function todayISO(){ return toLocalISO(new Date()); }
 function addMonthsISO(dateStr, months){
   const [y,m,d] = dateStr.split('-').map(Number);
-  return toLocalISO(new Date(y, (m-1)+months, d));
+  const lastDay = new Date(y, m+months, 0).getDate();
+  return toLocalISO(new Date(y, m-1+months, Math.min(d, lastDay)));
 }
 function fmtMoney(n){
   const sym = state.settings.currency || 'R';
-  const v = (Math.round((n||0)*100)/100).toFixed(2);
-  const parts = v.split('.');
+  const v = Math.round((n||0)*100)/100;
+  const parts = Math.abs(v).toFixed(2).split('.');
   parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return sym + parts.join('.');
+  return (v<0 ? '-' : '') + sym + parts.join('.');
 }
 let state = loadState();
 migrateState();
@@ -1252,10 +1471,10 @@ function loadState(){
     if(raw) return JSON.parse(raw);
   }catch(e){ console.error('Load failed', e); }
   return {
-    settings: { currency: 'R', providentFundDefaultPct: null, taxYearStartMonth: 3, tfsaAnnualThreshold: 48000, tfsaLifetimeThreshold: 500000, tfsaRecurringAmount: 500, tfsaTouchable: true, categorySortMode: 'manual', sectionsEnabled: { pf:true, tfsa:true, savingsAccounts:true } },
+    settings: { currency: 'R', providentFundDefaultPct: null, taxYearStartMonth: 3, tfsaAnnualThreshold: 46000, tfsaLifetimeThreshold: 500000, tfsaRecurringAmount: 500, tfsaTouchable: true, categorySortMode: 'manual', sectionsEnabled: { pf:true, tfsa:true, savingsAccounts:true }, remindersEnabled: true, defaultVehicleId: null, tfsaLimit2026: true },
     categories: [
       { id: uid(), name:'Groceries', icon:'🛒', color:'#4FD1AE', budget:3000, defaultPayment:'Cash', fields:['',''] },
-      { id: uid(), name:'Petrol', icon:'⛽', color:'#F2A65A', budget:1500, defaultPayment:'Credit Card', fields:['Mileage','Litres'] },
+      { id: uid(), name:'Petrol', icon:'⛽', color:'#F2A65A', budget:1500, defaultPayment:'Credit Card', fields:['Kilometres','Litres'], vehicleMode:'fuel' },
       { id: uid(), name:'Eating Out', icon:'🍔', color:'#E8636B', budget:1000, defaultPayment:'Credit Card', fields:['',''] },
       { id: uid(), name:'Home', icon:'🏠', color:'#6C8CF5', budget:0, defaultPayment:'Debit Order', fields:['',''] },
     ],
@@ -1263,7 +1482,9 @@ function loadState(){
     income: [],
     providentFund: [],
     tfsa: [],
-    savingsAccounts: []
+    savingsAccounts: [],
+    vehicles: [],
+    dismissedDue: {}
   };
 }
 function migrateState(){
@@ -1274,18 +1495,31 @@ function migrateState(){
   if(!state.settings) state.settings = { currency:'R' };
   if(state.settings.providentFundDefaultPct === undefined) state.settings.providentFundDefaultPct = null;
   if(!state.settings.taxYearStartMonth) state.settings.taxYearStartMonth = 3;
-  if(!state.settings.tfsaAnnualThreshold) state.settings.tfsaAnnualThreshold = 48000;
+  if(!state.settings.tfsaAnnualThreshold) state.settings.tfsaAnnualThreshold = 46000;
   if(!state.settings.tfsaLifetimeThreshold) state.settings.tfsaLifetimeThreshold = 500000;
-  if(!state.settings.tfsaRecurringAmount) state.settings.tfsaRecurringAmount = 500;
+  if(state.settings.tfsaRecurringAmount === undefined) state.settings.tfsaRecurringAmount = 500;
   if(state.settings.tfsaTouchable === undefined) state.settings.tfsaTouchable = true;
   if(!state.settings.categorySortMode) state.settings.categorySortMode = 'manual';
   if(!state.settings.sectionsEnabled) state.settings.sectionsEnabled = { pf:true, tfsa:true, savingsAccounts:true };
+  if(!state.vehicles) state.vehicles = [];
+  if(!state.dismissedDue) state.dismissedDue = {};
+  if(state.settings.remindersEnabled === undefined) state.settings.remindersEnabled = true;
+  // The TFSA limit has been R46 000 a year since 1 March 2026 (SARS). Earlier versions defaulted to R48 000.
+  if(!state.settings.tfsaLimit2026){
+    if(state.settings.tfsaAnnualThreshold === 48000) state.settings.tfsaAnnualThreshold = 46000;
+    state.settings.tfsaLimit2026 = true;
+  }
+  // Categories that already capture kilometres and litres become fuel categories
+  state.categories.forEach(c=>{
+    if(!c.vehicleMode){ const ix = fuelIdx(c); c.vehicleMode = (ix.km>=0 && ix.l>=0) ? 'fuel' : 'none'; }
+  });
   if(state.settings.sectionsEnabled.pf === undefined) state.settings.sectionsEnabled.pf = true;
   if(state.settings.sectionsEnabled.tfsa === undefined) state.settings.sectionsEnabled.tfsa = true;
   if(state.settings.sectionsEnabled.savingsAccounts === undefined) state.settings.sectionsEnabled.savingsAccounts = true;
 }
 function saveState(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+  catch(e){ console.error('Save failed', e); alert('Could not save. This device may be out of storage. Make a backup in Settings before you continue.'); return false; }
 }
 /* ---- Category ordering (A–Z / Z–A / most used / date added) ---- */
 function categoryUsageCount(catId){
@@ -1309,70 +1543,39 @@ document.querySelectorAll('.mode-btn').forEach(btn=>{
     document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
     this.classList.add('active');
     currentMode = this.dataset.mode;
-    document.getElementById('quickAdd').style.display = currentMode==='quick' ? 'flex' : 'none';
-    document.getElementById('overview').style.display = currentMode==='overview' ? 'block' : 'none';
-    document.getElementById('analysisPanel').style.display = currentMode==='analysis' ? 'block' : 'none';
-    document.getElementById('monthSub').textContent = currentMode==='quick' ? 'Tap + to add' : 'Tap a category to capture spending';
-    updateTopbarChrome();
-    if(currentMode==='overview') render();
+    window.scrollTo(0,0);
+    render();
     if(currentMode==='analysis') renderAnalysis();
   };
 });
-// Quick mode label cycling
-document.getElementById('quickModeLabel').onclick = function(){
-  const modes = ['Spending','Income','Savings'];
-  const keys = ['spending','income','savings'];
-  let idx = keys.indexOf(quickMode);
-  idx = (idx + 1) % modes.length;
-  quickMode = keys[idx];
-  this.innerHTML = `Adding to: <span>${modes[idx]}</span>`;
+const QUICK_HINTS = { spending:'Add a spending transaction', income:'Add income or a payslip', savings:'Add a provident fund, TFSA or savings account entry' };
+document.querySelectorAll('#quickSeg .sub-tab-btn').forEach(b=> b.onclick = ()=>{
+  quickMode = b.dataset.quick;
+  document.querySelectorAll('#quickSeg .sub-tab-btn').forEach(x=>x.classList.toggle('active', x===b));
+  document.getElementById('quickHint').textContent = QUICK_HINTS[quickMode];
+});
+document.getElementById('bigPlusBtn').onclick = ()=>{
+  if(quickMode === 'spending') openCategoryPickerQuick();
+  else if(quickMode === 'income') openIncomeChoiceSheet();
+  else openSavingsChoiceSheet();
 };
-// Big + button
-document.getElementById('bigPlusBtn').onclick = function(){
-  if(quickMode === 'spending'){
-    openCategoryPickerQuick();
-  } else if(quickMode === 'income'){
-    openIncomeChoiceSheet();
-  } else if(quickMode === 'savings'){
-    if(state.settings.sectionsEnabled?.tfsa === false){
-      alert('TFSA is turned off in Settings. Enable it there to add an entry.');
-      return;
-    }
-    openTfsaEntrySheet(null);
-  }
-};
-// Quick category picker
 function openCategoryPickerQuick(){
   const list = document.getElementById('pickerCatList');
-  const sortedCats = getSortedCategories();
-  if(sortedCats.length === 0){
-    list.innerHTML = '<div class="picker-empty">No categories yet.<br>Add one in Overview mode.</div>';
-  } else {
-    list.innerHTML = sortedCats.map(cat => `
-      <div class="picker-cat-item" data-cat="${cat.id}">
-        <span class="icon">${cat.icon}</span>
-        <span class="name">${cat.name}</span>
-      </div>
-    `).join('');
-    
-    list.querySelectorAll('.picker-cat-item').forEach(el=>{
-      el.onclick = function(){
-        const catId = this.dataset.cat;
-        closePickerQuick();
-        const cat = state.categories.find(c=>c.id===catId);
-        if(cat) openTxnSheet(cat.id);
-      };
-    });
-  }
-  
-  document.getElementById('quickCatPicker').classList.add('show');
+  const cats = getSortedCategories();
+  list.innerHTML = cats.length === 0 ? '<div class="picker-empty">No categories yet.<br>Add one under Breakdown.</div>' : cats.map(cat => `
+      <button class="picker-cat-item" data-cat="${cat.id}">
+        <span class="icon">${esc(cat.icon)}</span>
+        <span class="name">${esc(cat.name)}</span>
+      </button>`).join('');
+  list.querySelectorAll('.picker-cat-item').forEach(el=> el.onclick = ()=>{ closePickerQuick(); openTxnSheet(el.dataset.cat); });
+  openSheet('catPickerSheet');
 }
-function closePickerQuick(){
-  document.getElementById('quickCatPicker').classList.remove('show');
+function closePickerQuick(){ closeSheet('catPickerSheet'); }
+// Jump to a screen from code
+function goTo(mode, view){
+  document.querySelector(`.mode-btn[data-mode="${mode}"]`).click();
+  if(view) document.querySelector(`#viewTabs [data-view="${view}"]`).click();
 }
-document.getElementById('quickCatPicker').onclick = function(e){
-  if(e.target === this) closePickerQuick();
-};
 /* ============================================================
    MONTH NAVIGATION
    ============================================================ */
@@ -1394,6 +1597,9 @@ function updateTopbarChrome(){
   document.getElementById('prevMonth').classList.toggle('hidden', hideChrome);
   document.getElementById('nextMonth').classList.toggle('hidden', hideChrome);
   document.getElementById('monthWrap').classList.toggle('hidden', hideChrome);
+  const title = document.getElementById('pageTitle');
+  title.classList.toggle('hidden', !hideChrome);
+  title.textContent = currentMode==='quick' ? 'Budget PRO' : currentMode==='analysis' ? 'Analysis' : currentView==='income' ? 'Income' : 'Savings';
 }
 document.querySelectorAll('#viewTabs .tab-btn').forEach(btn=>{
   btn.onclick = ()=>{
@@ -1404,7 +1610,7 @@ document.querySelectorAll('#viewTabs .tab-btn').forEach(btn=>{
     document.getElementById('tfsaSection').classList.toggle('hidden', currentView!=='tfsa');
     const hideChrome = (currentView==='tfsa' || currentView==='income');
     document.getElementById('summaryBar').classList.toggle('hidden', hideChrome);
-    document.getElementById('dueBanner').classList.toggle('hidden', currentView!=='spending');
+    renderDueBanner();
     updateTopbarChrome();
   };
 });
@@ -1446,7 +1652,7 @@ function render(){
         <div class="cat-icon-wrap" style="background:${cat.color}22; color:${cat.color};">${cat.icon}</div>
         <div class="cat-info">
           <div class="cat-name-row">
-            <span class="cat-name">${cat.name}</span>
+            <span class="cat-name">${esc(cat.name)}</span>
             <span class="cat-spent mono" style="color:${amtColor}">${fmtMoney(spent)}</span>
           </div>
           ${cat.budget ? `
@@ -1494,6 +1700,7 @@ function render(){
   const net = totalIncome - totalSpent;
   document.getElementById('totalNet').textContent = fmtMoney(net);
   document.getElementById('netCard').classList.toggle('over', net<0);
+  renderHome();
   renderDueBanner();
   renderIncomeSection();
   renderTFSASection();
@@ -1524,7 +1731,7 @@ function renderAnalysis(){
   const byCat = {};
   rangeTxns.forEach(t=>{ byCat[t.categoryId] = (byCat[t.categoryId]||0) + t.amount; });
   const segments = state.categories
-    .map(cat=> ({ label: `${cat.icon} ${cat.name}`, value: byCat[cat.id]||0, color: cat.color }))
+    .map(cat=> ({ label: esc(`${cat.icon} ${esc(cat.name)}`), value: byCat[cat.id]||0, color: cat.color }))
     .filter(s=> s.value > 0)
     .sort((a,b)=> b.value - a.value);
   const totalSpentRange = segments.reduce((s,x)=> s+x.value, 0);
@@ -1572,29 +1779,26 @@ function renderAnalysisLearnings(segments, spendByMonth, incomeByMonth){
     const pct = totalSpentRange ? Math.round(top.value/totalSpentRange*100) : 0;
     cards.push({ icon:'🏆', text:`Your biggest spending category is <b>${top.label}</b>, making up <b>${pct}%</b> of what you've spent in this range.` });
   }
-  const monthsOverBudget = spendByMonth.filter((m,i)=>{
-    const totalBudget = state.categories.reduce((s,c)=> s+(c.budget||0), 0);
-    return totalBudget>0 && m.value > totalBudget;
-  }).length;
-  if(monthsOverBudget>0){
-    cards.push({ icon:'⚠️', text:`You went over your total budget in <b>${monthsOverBudget}</b> of the last ${spendByMonth.length} months.` });
+  // Only complete months are compared, because the current month is still filling up
+  const names = analysisMonthKeys(spendByMonth.length).map(monthName);
+  const full = spendByMonth.map((m,i)=>({ spend:m.value, income:incomeByMonth[i].value, name:names[i] })).slice(0,-1);
+  const active = full.filter(m=> m.spend>0 || m.income>0);
+  const totalBudget = state.categories.reduce((s,c)=> s+(c.budget||0), 0);
+  const overCount = totalBudget>0 ? active.filter(m=> m.spend > totalBudget).length : 0;
+  if(overCount>0) cards.push({ icon:'⚠️', text:`You went over your total budget in <b>${overCount}</b> of ${active.length} full month${active.length===1?'':'s'}.` });
+  const earning = active.filter(m=> m.income>0 && m.spend>0);
+  if(earning.length){
+    const inc = earning.reduce((s,m)=>s+m.income,0), sp = earning.reduce((s,m)=>s+m.spend,0);
+    const rate = Math.round((inc-sp)/inc*100);
+    cards.push({ icon: rate>=0 ? '💰' : '📉', text: rate>=0
+      ? `Across full months with income, about <b>${rate}%</b> of your income was not spent.`
+      : `Across full months with income, you spent about <b>${Math.abs(rate)}%</b> more than you earned.` });
   }
-  const avgSpend = spendByMonth.reduce((s,m)=>s+m.value,0) / (spendByMonth.length||1);
-  const avgIncome = incomeByMonth.reduce((s,m)=>s+m.value,0) / (incomeByMonth.length||1);
-  if(avgIncome>0){
-    const savingsRate = Math.round(((avgIncome-avgSpend)/avgIncome)*100);
-    cards.push({ icon: savingsRate>=0 ? '💰' : '📉', text: savingsRate>=0
-      ? `On average you're saving about <b>${savingsRate}%</b> of your income each month.`
-      : `On average you're spending about <b>${Math.abs(savingsRate)}%</b> more than you earn each month.` });
-  }
-  if(spendByMonth.length>=2){
-    const last = spendByMonth[spendByMonth.length-1].value;
-    const prev = spendByMonth[spendByMonth.length-2].value;
-    if(prev>0){
-      const diffPct = Math.round(((last-prev)/prev)*100);
-      if(Math.abs(diffPct)>=5){
-        cards.push({ icon: diffPct>0?'📈':'📉', text:`Spending ${diffPct>0?'rose':'dropped'} <b>${Math.abs(diffPct)}%</b> last month compared to the month before.` });
-      }
+  if(full.length>=2){
+    const last = full[full.length-1], prev = full[full.length-2];
+    if(prev.spend>0){
+      const diffPct = Math.round((last.spend-prev.spend)/prev.spend*100);
+      if(Math.abs(diffPct)>=5) cards.push({ icon: diffPct>0?'📈':'📉', text:`Spending ${diffPct>0?'rose':'dropped'} <b>${Math.abs(diffPct)}%</b> in ${last.name} compared to ${prev.name}.` });
     }
   }
   wrap.innerHTML = cards.length
@@ -1602,56 +1806,406 @@ function renderAnalysisLearnings(segments, spendByMonth, incomeByMonth){
     : '<div class="empty-state" style="padding:20px;"><div class="big">📊</div>Capture a bit more data to see insights here.</div>';
 }
 /* ============================================================
-   REPEAT + REMINDER DUE BANNER
+   VEHICLES
    ============================================================ */
-function renderDueBanner(){
-  const banner = document.getElementById('dueBanner');
-  if(currentView !== 'spending'){ banner.classList.add('hidden'); return; }
-  const items = [];
-  const nowKey = monthKey(viewDate);
-  const seriesSeen = new Set();
-  state.transactions
-    .filter(t=>t.repeat)
-    .sort((a,b)=> b.date.localeCompare(a.date))
-    .forEach(t=>{
-      const seriesId = t.seriesId || t.id;
-      if(seriesSeen.has(seriesId)) return;
-      seriesSeen.add(seriesId);
-      const alreadyThisMonth = state.transactions.some(x=> (x.seriesId||x.id)===seriesId && isSameMonth(x.date, viewDate));
-      if(!alreadyThisMonth && t.date.slice(0,7) < nowKey){
-        const cat = state.categories.find(c=>c.id===t.categoryId);
-        if(cat) items.push({type:'repeat', label:`${cat.icon} ${cat.name} — ${fmtMoney(t.amount)}`, catId:cat.id, seriesId, sourceTxn:t});
-      }
-    });
-  const today = todayISO();
-  state.transactions.forEach(t=>{
-    if(t.reminderDate && t.reminderDate <= today && isSameMonth(t.reminderDate, viewDate)){
-      const cat = state.categories.find(c=>c.id===t.categoryId);
-      if(cat) items.push({type:'reminder', label:`${cat.icon} Reminder: capture ${cat.name}`, catId:cat.id});
+let editingVehicleId = null;
+function activeVehicles(){ return state.vehicles.filter(v=>!v.archived); }
+function vehicleById(id){ return state.vehicles.find(v=>v.id===id) || null; }
+function vehicleLabel(v){ return v ? (v.name ? `${v.reg} (${v.name})` : v.reg) : 'No vehicle'; }
+function tracksVehicle(cat){ return !!cat && !!cat.vehicleMode && cat.vehicleMode!=='none'; }
+function defaultVehicleFor(cat){
+  const list = activeVehicles();
+  return list.find(v=> cat && v.id===cat.defaultVehicleId) || list.find(v=>v.id===state.settings.defaultVehicleId) || list[0] || null;
+}
+function openVehicleSheet(id){
+  editingVehicleId = id;
+  const v = id ? vehicleById(id) : null;
+  document.getElementById('vehicleSheetTitle').textContent = v ? 'Edit vehicle' : 'Add vehicle';
+  document.getElementById('vehRegInput').value = v ? v.reg : '';
+  document.getElementById('vehNameInput').value = v ? (v.name||'') : '';
+  document.getElementById('vehDefaultToggle').classList.toggle('on', v ? state.settings.defaultVehicleId===v.id : activeVehicles().length===0);
+  const rm = document.getElementById('removeVehicleBtn');
+  rm.classList.toggle('hidden', !v);
+  rm.textContent = v && v.archived ? 'Restore vehicle' : 'Remove vehicle';
+  openSheet('vehicleSheet');
+}
+function closeVehicleSheet(){ closeSheet('vehicleSheet'); }
+function saveVehicle(){
+  const reg = document.getElementById('vehRegInput').value.trim().replace(/\s+/g,' ').toUpperCase();
+  const name = document.getElementById('vehNameInput').value.trim();
+  if(!reg){ alert('Enter the registration number.'); return; }
+  const same = r=> r.replace(/\s/g,'');
+  if(state.vehicles.some(v=> v.id!==editingVehicleId && same(v.reg)===same(reg))){ alert('That registration is already on your list.'); return; }
+  let v = editingVehicleId ? vehicleById(editingVehicleId) : null;
+  const isNew = !v;
+  if(isNew){ v = { id: uid(), reg, name, archived:false }; state.vehicles.push(v); }
+  else Object.assign(v, { reg, name });
+  if(document.getElementById('vehDefaultToggle').classList.contains('on')) state.settings.defaultVehicleId = v.id;
+  else if(state.settings.defaultVehicleId===v.id) state.settings.defaultVehicleId = null;
+  saveState();
+  closeVehicleSheet();
+  if(isNew && state.vehicles.length===1) offerLinkHistory(v);
+  afterVehicleChange(isNew ? v.id : null);
+  showToast(`${v.reg} saved`);
+}
+function unlinkedVehicleTxns(){
+  const ids = new Set(state.categories.filter(tracksVehicle).map(c=>c.id));
+  return state.transactions.filter(t=> ids.has(t.categoryId) && !t.vehicleId);
+}
+function offerLinkHistory(v){
+  const list = unlinkedVehicleTxns();
+  if(list.length && confirm(`Link your ${list.length} existing car ${list.length===1?'entry':'entries'} to ${v.reg}?`)){
+    list.forEach(t=> t.vehicleId = v.id);
+    saveState();
+  }
+}
+function removeVehicle(){
+  const v = vehicleById(editingVehicleId);
+  if(!v) return;
+  if(v.archived){ v.archived = false; }
+  else if(state.transactions.some(t=>t.vehicleId===v.id)){
+    if(!confirm(`Remove ${v.reg}? Its past entries and insights are kept, but you can no longer select it.`)) return;
+    v.archived = true;
+  } else {
+    if(!confirm(`Remove ${v.reg}?`)) return;
+    state.vehicles = state.vehicles.filter(x=>x.id!==v.id);
+  }
+  if(state.settings.defaultVehicleId===v.id && (v.archived || !vehicleById(v.id))) state.settings.defaultVehicleId = null;
+  saveState();
+  closeVehicleSheet();
+  afterVehicleChange(null);
+}
+function afterVehicleChange(newId){
+  if(sheetIsOpen('settingsSheet')) refreshSettingsText();
+  if(sheetIsOpen('catSheet')) fillCatVehicleSelect(newId || document.getElementById('catDefaultVehicle').value);
+  if(sheetIsOpen('txnSheet')){
+    renderVehicleChips(state.categories.find(c=>c.id===activeCategoryId), newId || selectedVehicleId);
+    updateFuelPreview();
+    if(txnTab!=='add') showTxnTab(txnTab);
+  }
+  render();
+}
+let selectedVehicleId = null;
+function renderVehicleChips(cat, selectedId){
+  const wrap = document.getElementById('vehicleWrap');
+  wrap.classList.toggle('hidden', !tracksVehicle(cat));
+  if(!tracksVehicle(cat)){ selectedVehicleId = null; return; }
+  const list = state.vehicles.filter(v=> !v.archived || v.id===selectedId);
+  selectedVehicleId = list.some(v=>v.id===selectedId) ? selectedId : null;
+  const chips = document.getElementById('vehicleChips');
+  chips.innerHTML = list.map(v=>`<button type="button" class="chip ${v.id===selectedVehicleId?'active':''}" data-veh="${v.id}">${esc(vehicleLabel(v))}</button>`).join('')
+    + `<button type="button" class="chip dashed" data-veh="">+ ${list.length?'Add':'Add registration number'}</button>`;
+  chips.querySelectorAll('.chip').forEach(ch=> ch.onclick = ()=>{
+    if(!ch.dataset.veh){ openVehicleSheet(null); return; }
+    renderVehicleChips(cat, ch.dataset.veh);
+    updateFuelPreview();
+  });
+}
+/* ============================================================
+   FUEL CALCULATIONS
+   Odometer mode: distance = this reading − previous reading, and the fuel used over that
+   distance is what it took to fill up again. Trip mode: distance is what was typed in.
+   A fill-up is left out of km/l when a figure is missing or the answer is not believable
+   (under 2 or over 40 km/l), because that nearly always means a missed fill-up or a typo.
+   ============================================================ */
+function fuelKmMode(cat, rows){
+  if(cat.kmMode==='odo' || cat.kmMode==='trip') return cat.kmMode;
+  const kms = rows.filter(r=>r.km>0).map(r=>r.km);
+  if(!kms.length) return 'odo';
+  const median = kms.slice().sort((a,b)=>a-b)[Math.floor(kms.length/2)];
+  const rising = kms.length>=4 && kms.every((k,i)=> i===0 || k>kms[i-1]);
+  return (median>=2000 || rising) ? 'odo' : 'trip';
+}
+function fuelLog(cat, vehKey, ignoreId){
+  const ix = fuelIdx(cat);
+  const val = (t,i)=> i<0 ? 0 : readNum((t.customValues||[])[i], i===ix.km);
+  const rows = state.transactions
+    .filter(t=> t.categoryId===cat.id && (t.vehicleId||'')===(vehKey||'') && t.id!==ignoreId)
+    .map(t=>({ id:t.id, date:t.date||'', created:t.createdAt||0, amount:t.amount, km:val(t,ix.km), l:val(t,ix.l) }))
+    .sort((a,b)=> a.date.localeCompare(b.date) || (a.km-b.km) || (a.created-b.created));
+  const mode = fuelKmMode(cat, rows);
+  let prevKm = null, litres = 0, cost = 0, gap = false;
+  rows.forEach(r=>{
+    r.rpl = r.l>0 ? r.amount/r.l : null;
+    let iv = null;
+    if(mode==='trip'){
+      if(r.km>0 && r.l>0) iv = { dist:r.km, litres:r.l, cost:r.amount };
+      else r.skipped = true;
+    } else {
+      if(r.l>0){ litres += r.l; cost += r.amount; } else gap = true;
+      if(r.km>0){
+        if(prevKm!==null){
+          if(!gap && r.km>prevKm) iv = { dist:r.km-prevKm, litres, cost };
+          else r.skipped = true;
+        }
+        prevKm = r.km; litres = 0; cost = 0; gap = false;
+      } else if(prevKm!==null && !(r.l>0)) r.skipped = true;
+    }
+    if(iv){
+      iv.kml = iv.dist/iv.litres;
+      if(iv.kml>=2 && iv.kml<=40) Object.assign(r, { dist:iv.dist, used:iv.litres, ivCost:iv.cost, kml:iv.kml });
+      else r.skipped = true;
     }
   });
-  if(items.length === 0){ banner.classList.add('hidden'); banner.innerHTML=''; return; }
-  banner.classList.remove('hidden');
-  banner.innerHTML = `<div class="due-title">Due to capture this month</div>` +
-    items.map(it=>`<div class="due-item-row"><span>${it.label}</span><button data-cat="${it.catId}" data-series="${it.sourceTxn?it.seriesId:''}">Capture</button></div>`).join('');
-  banner.querySelectorAll('button').forEach(btn=>{
-    btn.onclick = ()=>{
-      const catId = btn.dataset.cat;
-      openTxnSheet(catId);
-      const series = btn.dataset.series;
-      if(series){
-        const src = state.transactions.find(t=>(t.seriesId||t.id)===series);
-        if(src){
-          document.getElementById('amtValue').textContent = src.amount.toFixed(2);
-          currentAmount = src.amount.toFixed(2);
-          document.getElementById('txnComment').value = src.comment||'';
-          setPaymentChip(src.paymentMethod);
-          document.getElementById('repeatToggle').classList.add('on');
-          fillCustomFields(src.customValues);
-        }
+  return { mode, rows, lastKm: prevKm };
+}
+function fuelStats(rows){
+  const iv = rows.filter(r=>r.kml), priced = rows.filter(r=>r.rpl);
+  const sum = (a,k)=> a.reduce((s,r)=>s+r[k],0);
+  const dist = sum(iv,'dist'), used = sum(iv,'used'), l = sum(priced,'l');
+  return {
+    dist, kml: used ? dist/used : null, per100: dist ? used/dist*100 : null, perKm: dist ? sum(iv,'ivCost')/dist : null,
+    litres: l, rpl: l ? sum(priced,'amount')/l : null, lastKml: iv.length ? iv[iv.length-1] : null, lastRpl: priced.length ? priced[priced.length-1] : null,
+    best: iv.length ? iv.reduce((a,b)=> b.kml>a.kml?b:a) : null, skipped: rows.filter(r=>r.skipped).length, fills: priced.length
+  };
+}
+function updateFuelPreview(){
+  const box = document.getElementById('fuelPreview');
+  const cat = state.categories.find(c=>c.id===activeCategoryId);
+  box.classList.add('hidden'); box.classList.remove('warn');
+  if(!cat || cat.vehicleMode!=='fuel') return;
+  const ix = fuelIdx(cat);
+  const read = i=>{ const el = document.getElementById('customField_'+i); return el ? readNum(el.value, i===ix.km) : 0; };
+  const km = read(ix.km), l = read(ix.l), amount = parseFloat(currentAmount)||0;
+  const parts = [];
+  let warn = '';
+  if(l>0 && amount>0) parts.push(`<b>${fmtMoney(amount/l)}</b> per litre`);
+  if(km>0){
+    const date = document.getElementById('txnDate').value || todayISO();
+    const log = fuelLog(cat, selectedVehicleId, editingTxnId);
+    if(log.mode==='trip'){ if(l>0) parts.push(`<b>${(km/l).toFixed(1)}</b> km/l`); }
+    else {
+      const before = log.rows.filter(r=> r.km>0 && r.date<=date);
+      const last = before.length ? before[before.length-1].km : null;
+      if(last!==null && km<=last) warn = `Your last reading was ${fmtNum(last,0)} km. Check the kilometres.`;
+      else if(last!==null){
+        parts.push(`${fmtNum(km-last,0)} km since last fill-up`);
+        if(l>0) parts.push(`<b>${((km-last)/l).toFixed(1)}</b> km/l`);
       }
-    };
+    }
+  }
+  if(!parts.length && !warn) return;
+  box.innerHTML = [warn, parts.join(' · ')].filter(Boolean).join('<br>');
+  box.classList.toggle('warn', !!warn);
+  box.classList.remove('hidden');
+}
+/* ============================================================
+   INSIGHTS TAB
+   ============================================================ */
+let insVehKey = null, insRange = 12;
+function renderInsights(){
+  const wrap = document.getElementById('txnPanel_insights');
+  const cat = state.categories.find(c=>c.id===activeCategoryId);
+  if(!tracksVehicle(cat)){ wrap.innerHTML = ''; return; }
+  const keys = [...new Set(state.transactions.filter(t=>t.categoryId===cat.id).map(t=>t.vehicleId||''))];
+  const def = defaultVehicleFor(cat);
+  if(insVehKey===null || !keys.includes(insVehKey)) insVehKey = def && keys.includes(def.id) ? def.id : (keys[0] || '');
+  const cutoff = insRange ? addMonthsISO(todayISO(), -insRange) : '';
+  const inRange = r=> r.date >= cutoff;
+  let html = '';
+  if(!state.vehicles.length) html += `<div class="note" style="margin-top:0;">Add your registration number to track each vehicle separately.</div><button class="plain-btn" id="insAddVeh">+ Add registration number</button>`;
+  if(keys.length>1) html += `<div class="chip-row" style="margin-bottom:12px;">${keys.map(k=>`<button class="chip ${k===insVehKey?'active':''}" data-insveh="${k}">${esc(k ? vehicleLabel(vehicleById(k)) : 'No vehicle')}</button>`).join('')}</div>`;
+  if(insVehKey==='' && def && keys.includes('')) html += `<button class="plain-btn" id="insLink">Link these entries to ${esc(def.reg)}</button>`;
+  html += `<div class="range-select-row"><label class="field-label" style="margin:0;" for="insRangeSel">Range</label><select class="text-input" id="insRangeSel">${[[3,'Last 3 months'],[6,'Last 6 months'],[12,'Last 12 months'],[0,'All time']].map(([v,l])=>`<option value="${v}" ${v===insRange?'selected':''}>${l}</option>`).join('')}</select></div>`;
+  if(cat.vehicleMode==='fuel'){
+    const log = fuelLog(cat, insVehKey);
+    const rows = log.rows.filter(inRange);
+    const s = fuelStats(rows);
+    if(!s.fills && !s.kml){
+      html += '<div class="empty-state" style="padding:24px 12px;"><div class="big">⛽</div>Capture the kilometres and litres when you fill up to see insights here.</div>';
+    } else {
+      const cmp = (last, avg, higherIsGood, fmt)=>{
+        if(!last || !avg) return '';
+        const d = (last-avg)/avg*100;
+        if(Math.abs(d)<1) return `Last: ${fmt(last)}, same as average`;
+        return `Last: ${fmt(last)}, <span class="${(d>0)===higherIsGood?'good':'bad'}">${Math.abs(d).toFixed(0)}% ${d>0?'above':'below'}</span> average`;
+      };
+      const tile = (l,v,sub)=>`<div class="tile"><div class="t-label">${l}</div><div class="t-value mono">${v}</div>${sub?`<div class="t-sub">${sub}</div>`:''}</div>`;
+      html += '<div class="tiles">'
+        + tile('Average km/l', s.kml ? s.kml.toFixed(1) : '—', s.kml ? cmp(s.lastKml.kml, s.kml, true, x=>x.toFixed(1)) : 'Needs two fill-ups with kilometres')
+        + tile('Average rand per litre', s.rpl ? fmtMoney(s.rpl) : '—', s.rpl ? cmp(s.lastRpl.rpl, s.rpl, false, fmtMoney) : '')
+        + tile('Fuel cost per km', s.perKm ? fmtMoney(s.perKm) : '—', s.per100 ? `${s.per100.toFixed(1)} L per 100 km` : '')
+        + tile('Distance tracked', s.dist ? fmtNum(s.dist,0)+' km' : '—', `${fmtNum(s.litres,1)} L over ${s.fills} fill-up${s.fills===1?'':'s'}`)
+        + '</div>';
+      const line = (title, pts, color, fmt)=> pts.length<2 ? '' : `<div class="trend-card"><div class="trend-title"><span>${title}</span><span class="trend-latest">${fmt(pts[pts.length-1].value)}</span></div>${buildLineChartSVG(pts, color, true)}</div>`;
+      html += line('Km/l per fill-up', rows.filter(r=>r.kml).slice(-24).map(r=>({value:r.kml, label:fmtDate(r.date), text:r.kml.toFixed(1)+' km/l'})), '#4FD1AE', x=>x.toFixed(1)+' km/l');
+      html += line('Rand per litre', rows.filter(r=>r.rpl).slice(-24).map(r=>({value:r.rpl, label:fmtDate(r.date)})), '#F2A65A', fmtMoney);
+      if(s.skipped) html += `<div class="note">${s.skipped} fill-up${s.skipped===1?' is':'s are'} left out of km/l because the kilometres or litres are missing or do not look right. They are marked below.</div>`;
+      html += '<div class="section-label">Fill-ups</div>' + rows.slice().reverse().slice(0,30).map(r=>`
+        <div class="kv-row" data-txn="${r.id}" style="cursor:pointer;">
+          <span style="color:var(--text);">${fmtDate(r.date)}<small>${[r.km?fmtNum(r.km,0)+' km':'no km', r.l?r.l+' L':'no litres', r.rpl?fmtMoney(r.rpl)+'/L':''].filter(Boolean).join(' · ')}</small></span>
+          <span class="mono">${fmtMoney(r.amount)}<small class="${r.skipped?'bad':''}">${r.kml ? r.kml.toFixed(1)+' km/l' : (r.skipped?'Check entry':'')}</small></span>
+        </div>`).join('');
+      html += `<div class="note">${log.mode==='odo' ? 'Kilometres are read as odometer readings.' : 'Kilometres are read as the trip distance for each fill-up.'} You can change this in the category settings (✎ in Breakdown). Km/l is most accurate when you fill the tank each time.</div>`;
+      const cmpVeh = keys.filter(k=>k).map(k=>({ v:vehicleById(k), s:fuelStats(fuelLog(cat,k).rows.filter(inRange)) })).filter(x=>x.v && x.s.fills);
+      if(cmpVeh.length>1) html += '<div class="section-label">Compare vehicles</div>' + cmpVeh.map(x=>`<div class="kv-row"><span>${esc(vehicleLabel(x.v))}</span><span class="mono">${x.s.kml?x.s.kml.toFixed(1)+' km/l':'—'}<small>${x.s.perKm?fmtMoney(x.s.perKm)+' per km':fmtMoney(x.s.rpl)+' per litre'}</small></span></div>`).join('');
+    }
+  }
+  const spend = state.categories.filter(tracksVehicle).map(c=>({ c, total: state.transactions.filter(t=> t.categoryId===c.id && !t.excluded && (t.vehicleId||'')===insVehKey && t.date>=cutoff).reduce((a,t)=>a+t.amount,0) })).filter(x=>x.total>0);
+  if(spend.length>1 || (cat.vehicleMode==='vehicle' && spend.length)) html += `<div class="section-label">All spending on ${esc(insVehKey ? vehicleLabel(vehicleById(insVehKey)) : 'entries without a vehicle')}</div>`
+    + spend.map(x=>`<div class="kv-row"><span>${esc(x.c.icon)} ${esc(x.c.name)}</span><span class="mono">${fmtMoney(x.total)}</span></div>`).join('')
+    + `<div class="kv-row"><span style="color:var(--text);font-weight:700;">Total</span><span class="mono" style="font-weight:700;">${fmtMoney(spend.reduce((a,x)=>a+x.total,0))}</span></div>`;
+  wrap.innerHTML = html;
+  wireChartTapReveal(wrap);
+  wrap.querySelectorAll('[data-insveh]').forEach(b=> b.onclick = ()=>{ insVehKey = b.dataset.insveh; renderInsights(); });
+  wrap.querySelectorAll('[data-txn]').forEach(b=> b.onclick = ()=> loadTxnForEdit(b.dataset.txn, 'insights'));
+  document.getElementById('insRangeSel').onchange = e=>{ insRange = +e.target.value; renderInsights(); };
+  const add = document.getElementById('insAddVeh'); if(add) add.onclick = ()=> openVehicleSheet(null);
+  const link = document.getElementById('insLink'); if(link) link.onclick = ()=>{
+    const list = state.transactions.filter(t=>t.categoryId===cat.id && !t.vehicleId);
+    if(!confirm(`Link ${list.length} ${list.length===1?'entry':'entries'} to ${def.reg}?`)) return;
+    list.forEach(t=> t.vehicleId = def.id);
+    saveState(); insVehKey = def.id; renderInsights(); render();
+  };
+}
+/* ============================================================
+   HISTORIC TAB (month on month for one category)
+   ============================================================ */
+let histKey = null;
+function histBounds(catId){
+  const months = state.transactions.filter(t=>t.categoryId===catId && t.date).map(t=>t.date.slice(0,7)).sort();
+  const now = todayISO().slice(0,7);
+  return { first: months.length && months[0]<now ? months[0] : now, last: months.length && months[months.length-1]>now ? months[months.length-1] : now };
+}
+function renderCategoryHistory(){
+  const wrap = document.getElementById('txnPanel_history');
+  const cat = state.categories.find(c=>c.id===activeCategoryId);
+  if(!cat) return;
+  const all = state.transactions.filter(t=>t.categoryId===cat.id && t.date);
+  if(!all.length){ wrap.innerHTML = `<div class="empty-state" style="padding:36px 12px;"><div class="big">${esc(cat.icon)}</div>Nothing captured in this category yet.</div>`; return; }
+  const b = histBounds(cat.id);
+  const now = todayISO().slice(0,7);
+  if(!histKey || histKey<b.first || histKey>b.last) histKey = now;
+  const total = k=> all.filter(t=>!t.excluded && t.date.slice(0,7)===k).reduce((s,t)=>s+t.amount,0);
+  // 12-month window that always contains the selected month
+  let end = b.last;
+  if(histKey < addMonthsKey(end,-11)) end = addMonthsKey(histKey, 11);
+  const points = [];
+  for(let i=11;i>=0;i--){ const k = addMonthsKey(end,-i); if(k>=b.first || i<6) points.push({ key:k, value:total(k), label:MONTHS_SHORT[+k.slice(5)-1] }); }
+  // Average of complete months only, up to 12
+  let avgSum = 0, avgN = 0;
+  for(let i=1;i<=12;i++){ const k = addMonthsKey(now,-i); if(k<b.first) break; avgSum += total(k); avgN++; }
+  const avg = avgN ? avgSum/avgN : null;
+  const sel = total(histKey), prevK = addMonthsKey(histKey,-1), prev = total(prevK);
+  const txns = all.filter(t=>t.date.slice(0,7)===histKey).sort((x,y)=> y.date.localeCompare(x.date) || (y.createdAt||0)-(x.createdAt||0));
+  const diff = sel-prev;
+  const vsPrev = prevK<b.first ? 'No earlier month' : prev===0 ? `${fmtMoney(0)} in ${MONTHS_SHORT[+prevK.slice(5)-1]}` : `<span class="${diff>0?'bad':'good'}">${diff>=0?'▲':'▼'} ${fmtMoney(Math.abs(diff))} (${Math.abs(diff/prev*100).toFixed(0)}%)</span> vs ${MONTHS_SHORT[+prevK.slice(5)-1]}`;
+  const left = cat.budget ? cat.budget-sel : 0;
+  wrap.innerHTML = `
+    <div class="trend-card">
+      <div class="trend-title"><span>Month on month</span><span class="trend-latest">${fmtMoney(sel)}</span></div>
+      ${buildBarChartSVG(points, cat.color, { selected:histKey })}
+    </div>
+    <div class="month-step">
+      <button id="histPrev" aria-label="Previous month" ${histKey<=b.first?'disabled':''}>‹</button>
+      <div class="ms-label">${monthName(histKey)}<div class="ms-sub">${txns.length} transaction${txns.length===1?'':'s'}</div></div>
+      <button id="histNext" aria-label="Next month" ${histKey>=b.last?'disabled':''}>›</button>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="t-label">Spent</div><div class="t-value mono">${fmtMoney(sel)}</div><div class="t-sub">${vsPrev}</div></div>
+      <div class="tile"><div class="t-label">Monthly average</div><div class="t-value mono">${avg===null?'—':fmtMoney(avg)}</div><div class="t-sub">${avg===null?'Needs one full month':`Last ${avgN} full month${avgN===1?'':'s'}`}</div></div>
+    </div>
+    ${cat.budget ? `<div class="note" style="margin-top:0;">Budget ${fmtMoney(cat.budget)}: <span class="${left<0?'bad':'good'}">${left<0?fmtMoney(-left)+' over':fmtMoney(left)+' left'}</span></div>` : ''}
+    ${txns.length ? txns.map(t=>txnRowHTML(t)).join('') : '<div class="note" style="text-align:center;padding:14px 0;">No transactions in this month.</div>'}
+  `;
+  wrap.querySelectorAll('.bc-hit').forEach(h=> h.onclick = ()=>{ if(h.dataset.key>=b.first && h.dataset.key<=b.last){ histKey = h.dataset.key; renderCategoryHistory(); } });
+  document.getElementById('histPrev').onclick = ()=>{ histKey = addMonthsKey(histKey,-1); renderCategoryHistory(); };
+  document.getElementById('histNext').onclick = ()=>{ histKey = addMonthsKey(histKey,1); renderCategoryHistory(); };
+  wrap.querySelectorAll('.txn-row').forEach(r=> r.onclick = ()=> loadTxnForEdit(r.dataset.id, 'history'));
+}
+function txnRowHTML(t, withIcon){
+  const cat = state.categories.find(c=>c.id===t.categoryId);
+  const v = t.vehicleId ? vehicleById(t.vehicleId) : null;
+  const meta = [withIcon&&cat?esc(cat.name):'', fmtDate(t.date), `${pmIcon(t.paymentMethod)} ${esc(t.paymentMethod||'None')}`, v?esc(v.reg):'', t.location?'📍':'', t.repeat?'↻ repeat':'', t.excluded?'excluded':''].filter(Boolean).join(' · ');
+  return `<div class="txn-row" data-id="${t.id}">
+    ${withIcon&&cat?`<div class="txn-ic" style="background:${cat.color}22;">${esc(cat.icon)}</div>`:''}
+    <div class="txn-info"><div class="txn-comment">${esc(txnLabel(t))}</div><div class="txn-meta">${meta}</div></div>
+    <div class="txn-amt mono ${t.excluded?'excluded':''}">${fmtMoney(t.amount)}</div></div>`;
+}
+/* ============================================================
+   HOME (Quick Add screen)
+   ============================================================ */
+function renderHome(){
+  const now = new Date(), key = monthKey(now);
+  const spent = state.transactions.filter(t=>!t.excluded && (t.date||'').slice(0,7)===key && state.categories.some(c=>c.id===t.categoryId)).reduce((s,t)=>s+t.amount,0);
+  const budget = state.categories.reduce((s,c)=>s+(c.budget||0),0);
+  const pct = budget ? Math.round(spent/budget*100) : 0;
+  document.getElementById('homeSummary').innerHTML = `
+    <div class="home-top">
+      <div><div class="home-label">Spent in ${MONTHS_LONG[now.getMonth()]}</div><div class="home-value mono">${fmtMoney(spent)}</div></div>
+      ${budget?`<div class="home-side"><b class="mono ${spent>budget?'over':''}">${fmtMoney(Math.abs(budget-spent))}</b>${spent>budget?'over budget':'left of budget'}</div>`:''}
+    </div>
+    ${budget?`<div class="cat-progress-track" style="margin-top:12px;"><div class="cat-progress-fill" style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--danger)':pct>=80?'var(--warn)':'var(--accent)'};"></div></div>`:''}`;
+  renderDueList(document.getElementById('homeDue'), collectDueItems(now, true));
+  const b = document.getElementById('homeBackup');
+  const s = state.settings, daysSince = s.lastBackupAt ? Math.floor((Date.now()-s.lastBackupAt)/864e5) : null;
+  const entries = state.transactions.length+state.income.length+state.tfsa.length+state.providentFund.length;
+  const nag = entries>=20 && (daysSince===null || daysSince>=30) && !(s.backupSnoozeUntil>Date.now());
+  b.classList.toggle('hidden', !nag);
+  b.innerHTML = nag ? `<div class="due-card"><div class="due-item-row"><span>${daysSince===null?'No backup saved from this version yet.':`Your last backup was ${daysSince} days ago.`}</span><button class="ghost" id="bkLater">Later</button><button id="bkNow">Back up</button></div></div>` : '';
+  if(nag){
+    document.getElementById('bkNow').onclick = exportData;
+    document.getElementById('bkLater').onclick = ()=>{ state.settings.backupSnoozeUntil = Date.now()+7*864e5; saveState(); renderHome(); };
+  }
+  const recent = state.transactions.filter(t=>state.categories.some(c=>c.id===t.categoryId)).sort((x,y)=> (y.date||'').localeCompare(x.date||'') || (y.createdAt||0)-(x.createdAt||0)).slice(0,5);
+  const r = document.getElementById('homeRecent');
+  r.classList.toggle('hidden', !recent.length);
+  r.innerHTML = recent.length ? `<div class="section-label">Recent spending</div><div class="home-list">${recent.map(t=>txnRowHTML(t,true)).join('')}</div>` : '';
+  r.querySelectorAll('.txn-row').forEach(row=> row.onclick = ()=>{
+    const t = state.transactions.find(x=>x.id===row.dataset.id);
+    openTxnSheet(t.categoryId); loadTxnForEdit(t.id, null);
   });
+}
+/* ============================================================
+   DUE ITEMS (repeats, reminders, TFSA debit order)
+   ============================================================ */
+// Captures of the same repeat share a seriesId. Older entries have none, so they are matched on category, amount and comment.
+function seriesKey(t){ return t.seriesId || [t.categoryId, (t.amount||0).toFixed(2), (t.comment||'').trim().toLowerCase()].join('|'); }
+function collectDueItems(forDate, includeTfsa){
+  if(state.settings.remindersEnabled===false) return [];
+  const items = [], mk = monthKey(forDate), today = todayISO(), seen = new Set(), done = state.dismissedDue;
+  const push = it=>{ if(!done[it.key]) items.push(it); };
+  state.transactions.filter(t=>t.repeat && t.date).sort((a,b)=> b.date.localeCompare(a.date)).forEach(t=>{
+    const k = seriesKey(t);
+    if(seen.has(k)) return;
+    seen.add(k);
+    const cat = state.categories.find(c=>c.id===t.categoryId);
+    if(!cat || t.date.slice(0,7) >= mk || state.transactions.some(x=> seriesKey(x)===k && isSameMonth(x.date, forDate))) return;
+    push({ key:`rep|${k}|${mk}`, type:'repeat', label:`${cat.icon} ${esc(cat.name)}: ${fmtMoney(t.amount)}${t.comment?' ('+t.comment+')':''}`, txnId:t.id });
+  });
+  state.transactions.forEach(t=>{
+    if(!t.reminderDate || t.reminderDate>today || !isSameMonth(t.reminderDate, forDate)) return;
+    const cat = state.categories.find(c=>c.id===t.categoryId);
+    if(cat && !(t.repeat && items.some(i=>i.txnId===t.id))) push({ key:`rem|${t.id}|${t.reminderDate}`, type:'reminder', label:`${cat.icon} Reminder: ${esc(cat.name)}${t.comment?' ('+t.comment+')':''}`, txnId:t.id });
+  });
+  const rec = state.settings.tfsaRecurringAmount||0;
+  if(includeTfsa && rec && state.settings.sectionsEnabled.tfsa!==false && state.tfsa.length && !state.tfsa.some(e=>e.date.slice(0,7)===mk))
+    push({ key:`tfsa|${mk}`, type:'tfsa', label:`📈 TFSA debit order: ${fmtMoney(rec)}` });
+  return items;
+}
+function renderDueList(el, items){
+  el.classList.toggle('hidden', !items.length);
+  el.innerHTML = items.length ? `<div class="due-card"><div class="due-title">Due to capture this month</div>${items.map((it,i)=>`<div class="due-item-row"><span>${esc(it.label)}</span><button class="ghost" data-skip="${i}">Skip</button><button data-cap="${i}">Capture</button></div>`).join('')}</div>` : '';
+  el.querySelectorAll('[data-skip]').forEach(b=> b.onclick = ()=>{ state.dismissedDue[items[+b.dataset.skip].key] = 1; saveState(); render(); });
+  el.querySelectorAll('[data-cap]').forEach(b=> b.onclick = ()=> captureDueItem(items[+b.dataset.cap]));
+}
+function captureDueItem(it){
+  if(it.type==='tfsa'){ openTfsaEntrySheet(null); return; }
+  const src = state.transactions.find(t=>t.id===it.txnId);
+  if(!src) return;
+  openTxnSheet(src.categoryId);
+  pendingDue = { key:it.key, sourceId:src.id, repeat:it.type==='repeat' };
+  currentAmount = src.amount.toFixed(2); amountFresh = true;
+  document.getElementById('amtValue').textContent = currentAmount;
+  const cat = state.categories.find(c=>c.id===src.categoryId);
+  document.getElementById('txnComment').value = (src.comment||'')===autoComment(cat, src.customValues) ? '' : (src.comment||'');
+  setPaymentChip(src.paymentMethod);
+  if(it.type==='repeat') document.getElementById('repeatToggle').classList.add('on');
+  if(tracksVehicle(cat) && src.vehicleId) renderVehicleChips(cat, src.vehicleId);
+  else fillCustomFields(src.customValues);
+}
+function renderDueBanner(){
+  renderDueList(document.getElementById('dueBanner'), currentView==='spending' ? collectDueItems(viewDate) : []);
 }
 /* ============================================================
    INCOME SECTION
@@ -1666,8 +2220,8 @@ function renderIncomeSection(){
       <div class="income-row" data-id="${inc.id}">
         <div class="income-icon">${inc.type==='payslip' ? '📄' : '💷'}</div>
         <div class="income-info">
-          <div class="income-source">${inc.source}</div>
-          <div class="income-meta">${inc.date} · ${inc.type==='payslip'?'Payslip':'Manual'}${inc.excluded?' · excluded':''}</div>
+          <div class="income-source">${esc(inc.source)}</div>
+          <div class="income-meta">${fmtDate(inc.date)} · ${inc.type==='payslip'?'Payslip':'Manual'}${inc.excluded?' · excluded':''}</div>
         </div>
         <div class="income-amt mono">${fmtMoney(inc.amount)}</div>
       </div>
@@ -1745,7 +2299,7 @@ function renderYTDCard(){
   `;
 }
 /* ---- Trend charts (inline SVG, no dependencies) ---- */
-function buildLineChartSVG(points, color){
+function buildLineChartSVG(points, color, tight){
   const width=320, height=90, padX=6, padY=10;
   if(points.length===0){
     return `<svg viewBox="0 0 ${width} ${height}"><text x="${width/2}" y="${height/2}" fill="var(--text-faint)" font-size="11" text-anchor="middle">No data yet</text></svg>`;
@@ -1754,12 +2308,13 @@ function buildLineChartSVG(points, color){
     const p = points[0];
     return `<svg viewBox="0 0 ${width} ${height}">
       <circle cx="${width/2}" cy="${height/2}" r="3" fill="${color}"></circle>
-      <circle class="lc-hit" cx="${width/2}" cy="${height/2}" r="14" fill="transparent" data-value="${p.value}" data-label="${p.label||''}" style="cursor:pointer;"></circle>
+      <circle class="lc-hit" cx="${width/2}" cy="${height/2}" r="14" fill="transparent" data-value="${p.value}" data-label="${p.label||''}" data-text="${p.text||''}" style="cursor:pointer;"></circle>
     </svg>`;
   }
   const values = points.map(p=>p.value);
-  const min = Math.min(...values, 0);
-  const max = Math.max(...values, 1);
+  const pad = (Math.max(...values)-Math.min(...values))*0.25 || Math.abs(values[0])*0.1 || 1;
+  const min = tight ? Math.min(...values)-pad : Math.min(...values, 0);
+  const max = tight ? Math.max(...values)+pad : Math.max(...values, 1);
   const range = (max-min) || 1;
   const stepX = (width-padX*2)/(points.length-1);
   const coords = points.map((p,i)=>{
@@ -1772,7 +2327,7 @@ function buildLineChartSVG(points, color){
   const dots = coords.map((c,i)=>{
     const p = points[i];
     return `<circle class="lc-dot" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.5" fill="${color}"></circle>
-      <circle class="lc-hit" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="10" fill="transparent" data-value="${p.value}" data-label="${p.label||''}" style="cursor:pointer;"></circle>`;
+      <circle class="lc-hit" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="10" fill="transparent" data-value="${p.value}" data-label="${p.label||''}" data-text="${p.text||''}" style="cursor:pointer;"></circle>`;
   }).join('');
   return `<svg viewBox="0 0 ${width} ${height}">
     <path d="${areaD}" fill="${color}22" stroke="none"></path>
@@ -1784,11 +2339,12 @@ function wireChartTapReveal(container){
   container.querySelectorAll('.trend-card').forEach(card=>{
     const label = card.querySelector('.trend-latest');
     if(!label) return;
-    card.querySelectorAll('.lc-hit').forEach(hit=>{
+    card.querySelectorAll('.lc-hit, .bc-hit').forEach(hit=>{
       hit.onclick = ()=>{
         const val = parseFloat(hit.dataset.value)||0;
         const dateLabel = hit.dataset.label || '';
-        label.textContent = dateLabel ? `${dateLabel} · ${fmtMoney(val)}` : fmtMoney(val);
+        const shown = hit.dataset.text || fmtMoney(val);
+        label.textContent = dateLabel ? `${dateLabel} · ${shown}` : shown;
       };
     });
   });
@@ -1812,9 +2368,9 @@ function renderTrendCharts(){
     .filter(i=> i.date.slice(0,7) >= cutoff)
     .sort((a,b)=> a.date.localeCompare(b.date));
   if(payslips.length===0){ wrap.innerHTML = '<div class="empty-state" style="padding:30px 20px;"><div class="big">📄</div>No payslips in this range yet.</div>'; return; }
-  const netPoints = payslips.map(p=>({value: p.amount||0, label: p.date}));
-  const taxPoints = payslips.map(p=>({value: p.tax||0, label: p.date}));
-  const overtimePoints = payslips.map(p=>({value: p.overtimeTotal||0, label: p.date}));
+  const netPoints = payslips.map(p=>({value: p.amount||0, label: fmtDate(p.date)}));
+  const taxPoints = payslips.map(p=>({value: p.tax||0, label: fmtDate(p.date)}));
+  const overtimePoints = payslips.map(p=>({value: p.overtimeTotal||0, label: fmtDate(p.date)}));
   const hasOvertime = overtimePoints.some(p=> p.value !== 0);
   const cards = [
     {title:'Net pay', points: netPoints, color:'#4FD1AE', latest: fmtMoney(payslips[payslips.length-1].amount||0)},
@@ -1832,14 +2388,11 @@ function renderTrendCharts(){
   wireChartTapReveal(wrap);
 }
 document.getElementById('addIncomeCard').onclick = ()=> openIncomeChoiceSheet();
-document.getElementById('addIncomeCardHistoric').onclick = ()=> openIncomeChoiceSheet();
 function openIncomeChoiceSheet(){
-  document.getElementById('overlayIncomeChoice').classList.remove('hidden');
-  document.getElementById('incomeChoiceSheet').classList.remove('hidden');
+  openSheet('incomeChoiceSheet');
 }
 function closeIncomeChoiceSheet(){
-  document.getElementById('overlayIncomeChoice').classList.add('hidden');
-  document.getElementById('incomeChoiceSheet').classList.add('hidden');
+  closeSheet('incomeChoiceSheet');
 }
 /* ---- Manual income ---- */
 let editingIncomeId = null;
@@ -1853,12 +2406,10 @@ function openManualIncomeSheet(incomeId){
   document.getElementById('incManualDate').value = inc ? inc.date : todayISO();
   document.getElementById('incManualComment').value = inc ? (inc.comment||'') : '';
   document.getElementById('deleteManualIncomeBtn').classList.toggle('hidden', !inc);
-  document.getElementById('overlayIncomeManual').classList.remove('hidden');
-  document.getElementById('incomeManualSheet').classList.remove('hidden');
+  openSheet('incomeManualSheet');
 }
 function closeManualIncomeSheet(){
-  document.getElementById('overlayIncomeManual').classList.add('hidden');
-  document.getElementById('incomeManualSheet').classList.add('hidden');
+  closeSheet('incomeManualSheet');
 }
 function saveManualIncome(){
   const amount = parseFloat(document.getElementById('incManualAmount').value);
@@ -1875,6 +2426,7 @@ function saveManualIncome(){
   saveState();
   closeManualIncomeSheet();
   render();
+  showToast('Income saved');
 }
 /* ---- Payslip ---- */
 const PS_NUMERIC_FIELDS = [
@@ -1924,17 +2476,15 @@ function openPayslipSheet(incomeId){
   document.getElementById('psExtraComment').value = inc ? (inc.extraComment||'') : '';
   document.getElementById('psComment').value = inc ? (inc.comment||'') : '';
   document.getElementById('deletePayslipBtn').classList.toggle('hidden', !inc);
-  document.getElementById('overlayPayslip').classList.remove('hidden');
-  document.getElementById('payslipSheet').classList.remove('hidden');
+  openSheet('payslipSheet');
   psRecalc();
 }
 function closePayslipSheet(){
-  document.getElementById('overlayPayslip').classList.add('hidden');
-  document.getElementById('payslipSheet').classList.add('hidden');
+  closeSheet('payslipSheet');
 }
 /* ===== COPY FROM PREVIOUS MONTH ===== */
 function populatePreviousPayslip(){
-  const payslips = state.income.filter(i=>i.type==='payslip').sort((a,b)=> b.date.localeCompare(a.date));
+  const payslips = state.income.filter(i=>i.type==='payslip' && i.id!==editingIncomeId).sort((a,b)=> b.date.localeCompare(a.date));
   if(payslips.length === 0){
     alert('No previous payslip found. Please enter your first payslip manually.');
     return;
@@ -1947,15 +2497,10 @@ function populatePreviousPayslip(){
   document.getElementById('psPfPct').value = prev.pfPct || state.settings.providentFundDefaultPct || '';
   document.getElementById('psExtraComment').value = prev.extraComment || '';
   document.getElementById('psComment').value = prev.comment || '';
-  // Auto-advance date by 1 month
-  document.getElementById('psDate').value = addMonthsISO(prev.date, 1);
+  if(!editingIncomeId) document.getElementById('psDate').value = addMonthsISO(prev.date, 1);
   psRecalc();
-  // Show brief confirmation
-  const toast = document.createElement('div');
-  toast.style.cssText = 'position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--accent);color:#08221B;padding:12px 24px;border-radius:12px;font-weight:600;font-size:14px;z-index:100;animation:fadeIn 0.3s ease-out;';
-  toast.textContent = '✅ Previous payslip loaded — review and save';
-  document.body.appendChild(toast);
-  setTimeout(()=>{ toast.style.opacity='0'; toast.style.transition='opacity 0.3s'; setTimeout(()=>toast.remove(), 300); }, 2000);
+  document.getElementById('payslipSheet').dataset.dirty = '1';
+  showToast('Previous payslip loaded. Check it, then save.');
 }
 function savePayslip(){
   const date = document.getElementById('psDate').value || todayISO();
@@ -1980,6 +2525,7 @@ function savePayslip(){
   saveState();
   closePayslipSheet();
   render();
+  showToast('Payslip saved');
 }
 function deleteIncomeEntry(){
   if(!editingIncomeId) return;
@@ -2006,65 +2552,106 @@ function pfMovements(entry, prevEntry){
 }
 function renderPFSummaryCard(){
   const card = document.getElementById('pfSummaryCard');
+  const chartWrap = document.getElementById('pfTrendChartWrap');
+  const list = document.getElementById('pfManageList');
   const sorted = pfSorted();
-  if(sorted.length === 0){ card.classList.add('hidden'); return; }
+  card.classList.toggle('hidden', !sorted.length);
+  if(sorted.length === 0){
+    chartWrap.innerHTML = list.innerHTML = '<div class="empty-state" style="padding:30px 12px;"><div class="big">🏦</div>No provident fund entries yet.</div>';
+    return;
+  }
   const latest = sorted[sorted.length-1];
   const prev = sorted.length>1 ? sorted[sorted.length-2] : null;
   const mv = pfMovements(latest, prev);
-  card.classList.remove('hidden');
+  const cell = (l,v,cls)=>`<div><div class="label">${l}</div><div class="value mono ${cls||''}">${v}</div></div>`;
   card.innerHTML = `
-    <div class="pf-title">Provident fund — as of ${latest.date}</div>
+    <div class="pf-title">Provident fund, ${fmtDate(latest.date)}</div>
     <div class="pf-grid">
-      <div><div class="label">Balance</div><div class="value mono">${fmtMoney(latest.balance||0)}</div></div>
-      <div><div class="label">Balance movement</div><div class="value mono">${fmtMoney(mv.balanceMovement)}</div></div>
-      <div><div class="label">Vested</div><div class="value mono">${fmtMoney(latest.vested||0)}</div></div>
-      <div><div class="label">Non-vested</div><div class="value mono">${fmtMoney(latest.nonVested||0)}</div></div>
-    </div>
-  `;
-  card.onclick = ()=> openPFManageSheet();
-  card.style.cursor = 'pointer';
-}
-function openPFManageSheet(){
-  closeIncomeChoiceSheet();
-  const sorted = pfSorted();
-  const chartWrap = document.getElementById('pfTrendChartWrap');
-  const points = sorted.slice(-24).map(p=>({value: p.balance||0, label: p.date}));
-  const latestBalance = sorted.length ? fmtMoney(sorted[sorted.length-1].balance||0) : '';
-  chartWrap.innerHTML = `<div class="trend-card"><div class="trend-title"><span>Balance trend</span><span class="trend-latest">${latestBalance}</span></div>${buildLineChartSVG(points, '#6C8CF5')}</div>`;
+      ${cell('Balance', fmtMoney(latest.balance), 'good')}
+      ${cell('Boost account', fmtMoney(latest.boost), 'good')}
+      ${cell('Balance movement', prev ? (mv.balanceMovement<0?'▼ ':'▲ ')+fmtMoney(Math.abs(mv.balanceMovement)) : '—', prev&&mv.balanceMovement<0?'bad':'')}
+      ${cell('Boost movement', prev ? (mv.boostMovement<0?'▼ ':'▲ ')+fmtMoney(Math.abs(mv.boostMovement)) : '—', prev&&mv.boostMovement<0?'bad':'')}
+      ${cell('Vested', fmtMoney(latest.vested))}
+      ${cell('Non-vested', fmtMoney(latest.nonVested))}
+      ${cell('Savings component', fmtMoney(latest.savingsComp))}
+      ${cell('Retirement component', fmtMoney(latest.retirementComp))}
+      ${cell('Contribution', fmtMoney(latest.contribution))}
+      ${cell('Contribution %', latest.pct ? latest.pct+'%' : '—')}
+    </div>`;
+  const chart = (title,k,color)=>`<div class="trend-card"><div class="trend-title"><span>${title}</span><span class="trend-latest">${fmtMoney(latest[k])}</span></div>${buildLineChartSVG(sorted.slice(-24).map(p=>({value:p[k]||0, label:fmtDate(p.date)})), color)}</div>`;
+  chartWrap.innerHTML = chart('Balance trend','balance','#6C8CF5') + (sorted.some(p=>p.boost) ? chart('Boost account trend','boost','#4FD1AE') : '');
   wireChartTapReveal(chartWrap);
-  const list = document.getElementById('pfManageList');
-  if(sorted.length===0){
-    list.innerHTML = '<div class="empty-state"><div class="big">🏦</div>No provident fund entries yet.</div>';
-  } else {
-    list.innerHTML = sorted.slice().reverse().map((entry,idx)=>{
-      const prev = sorted[sorted.length-1-idx-1] || null;
-      const mv = pfMovements(entry, prev);
-      const cls = mv.balanceMovement >= 0 ? 'up' : 'down';
-      const arrow = mv.balanceMovement >= 0 ? '▲' : '▼';
-      return `
-        <div class="pf-row" data-id="${entry.id}">
-          <div class="pf-row-info">
-            <div class="pf-row-date">${entry.date}</div>
-            <div class="pf-row-meta">Contribution ${fmtMoney(entry.contribution||0)}${entry.note ? ' · '+entry.note : ''}</div>
-          </div>
-          <div>
-            <div class="pf-row-balance mono">${fmtMoney(entry.balance||0)}</div>
-            <div class="pf-row-movement ${cls}">${arrow} ${fmtMoney(Math.abs(mv.balanceMovement))}</div>
-          </div>
+  list.innerHTML = sorted.map((entry,i)=>{
+    const p = sorted[i-1] || null, m = pfMovements(entry, p);
+    return `
+      <div class="pf-row" data-id="${entry.id}">
+        <div class="pf-row-info">
+          <div class="pf-row-date">${fmtDate(entry.date)}</div>
+          <div class="pf-row-meta">Contribution ${fmtMoney(entry.contribution)}${entry.boost ? ' · Boost '+fmtMoney(entry.boost) : ''}${entry.note ? ' · '+esc(entry.note) : ''}</div>
         </div>
-      `;
-    }).join('');
-    list.querySelectorAll('.pf-row').forEach(row=>{
-      row.onclick = ()=> openPFEntrySheet(row.dataset.id);
-    });
+        <div>
+          <div class="pf-row-balance mono">${fmtMoney(entry.balance)}</div>
+          ${p ? `<div class="pf-row-movement ${m.balanceMovement>=0?'up':'down'}">${m.balanceMovement>=0?'▲':'▼'} ${fmtMoney(Math.abs(m.balanceMovement))}</div>` : ''}
+        </div>
+      </div>`;
+  }).reverse().join('');
+  list.querySelectorAll('.pf-row').forEach(row=> row.onclick = ()=> openPFEntrySheet(row.dataset.id));
+}
+document.querySelectorAll('#pfSubTabs .sub-tab-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('#pfSubTabs .sub-tab-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    document.getElementById('pfOverviewPanel').classList.toggle('hidden', btn.dataset.pfview!=='overview');
+    document.getElementById('pfHistoricPanel').classList.toggle('hidden', btn.dataset.pfview!=='historic');
+  };
+});
+/* Live totals while capturing a provident fund or TFSA entry */
+function moveRow(label, n){ return `<div class="ps-summary-row"><span>${label}</span><span class="mono ${n<0?'bad':'good'}">${n<0?'▼':'▲'} ${fmtMoney(Math.abs(n))}</span></div>`; }
+function pfFormNum(id){ return parseFloat(document.getElementById(id).value) || 0; }
+function pfFormComponents(){ return ['pfeVested','pfeNonVested','pfeSavingsComp','pfeRetirementComp'].reduce((s,id)=>s+pfFormNum(id),0); }
+function updatePFPreview(){
+  const box = document.getElementById('pfeMovementSummary');
+  const comp = pfFormComponents(), typed = pfFormNum('pfeBalance'), bal = typed || comp;
+  if(!bal){ box.innerHTML = ''; return; }
+  const date = document.getElementById('pfeDate').value || todayISO();
+  const prev = pfSorted().filter(e=> e.id!==editingPFEntryId && e.date<=date).pop();
+  box.innerHTML = (comp ? `<div class="ps-summary-row"><span>Total of components</span><span class="mono">${fmtMoney(comp)}</span></div>` : '')
+    + (!typed ? `<div class="ps-summary-row"><span>Balance is empty, so this total will be used</span></div>` : '')
+    + (prev ? moveRow('Balance movement', bal-(prev.balance||0)) + moveRow('Growth after contribution', bal-(prev.balance||0)-pfFormNum('pfeContribution')) : '');
+}
+document.getElementById('pfEntrySheet').addEventListener('input', updatePFPreview);
+function updateTfsaPreview(){
+  const box = document.getElementById('tfsaMovementSummary');
+  const val = pfFormNum('tfsaCurrentValue');
+  if(!val){ box.innerHTML = ''; return; }
+  const date = document.getElementById('tfsaDate').value || todayISO();
+  const prev = tfsaSorted().filter(e=> e.id!==editingTfsaEntryId && e.date<=date).pop() || null;
+  const mv = tfsaMovements({ currentValue:val, capitalAdded:pfFormNum('tfsaCapitalAdded') }, prev);
+  box.innerHTML = (prev ? `<div class="ps-summary-row"><span>Previous value</span><span class="mono">${fmtMoney(prev.currentValue)}</span></div>` : '') + moveRow(`Growth (${(mv.pctMovement*100).toFixed(1)}%)`, mv.movement);
+}
+document.getElementById('tfsaEntrySheet').addEventListener('input', updateTfsaPreview);
+/* ---- Savings chooser (Quick Add) ---- */
+function openSavingsChoiceSheet(){
+  const on = state.settings.sectionsEnabled, items = [];
+  if(on.pf!==false) items.push(['pf','🏦','Provident fund','Contribution, components, boost and balance']);
+  if(on.tfsa!==false) items.push(['tfsa','📈','TFSA','Current value and new capital']);
+  if(on.savingsAccounts!==false){
+    state.savingsAccounts.forEach(a=>{ const l = customSavingsAccountLatest(a); items.push(['acc:'+a.id,'💰',a.name, l ? `${fmtMoney(l.balance)} on ${fmtDate(l.date)}` : 'No entries yet']); });
+    items.push(['new','➕','New savings account','Add another account to track']);
   }
-  document.getElementById('overlayPFManage').classList.remove('hidden');
-  document.getElementById('pfManageSheet').classList.remove('hidden');
+  const wrap = document.getElementById('savingsChoiceList');
+  wrap.innerHTML = items.length ? items.map(([k,ic,t,s])=>`<button class="choice-btn" data-k="${k}"><span class="choice-icon">${ic}</span><span><span class="choice-title">${esc(t)}</span><span class="choice-sub">${esc(s)}</span></span></button>`).join('')
+    : '<div class="empty-state" style="padding:24px 12px;">All savings types are turned off. Turn one on in Settings.</div>';
+  wrap.querySelectorAll('.choice-btn').forEach(b=> b.onclick = ()=>{
+    const k = b.dataset.k;
+    closeSavingsChoiceSheet();
+    if(k==='pf') openPFEntrySheet(null);
+    else if(k==='tfsa') openTfsaEntrySheet(null);
+    else if(k==='new') openSavingsAccountEditSheet(null);
+    else { currentSavingsAccountId = k.slice(4); openSavingsEntrySheet(null); }
+  });
+  openSheet('savingsChoiceSheet');
 }
-function closePFManageSheet(){
-  document.getElementById('overlayPFManage').classList.add('hidden');
-  document.getElementById('pfManageSheet').classList.add('hidden');
-}
+function closeSavingsChoiceSheet(){ closeSheet('savingsChoiceSheet'); }
 let editingPFEntryId = null;
 function openPFEntrySheet(entryId){
   editingPFEntryId = entryId;
@@ -2080,13 +2667,11 @@ function openPFEntrySheet(entryId){
   document.getElementById('pfeBalance').value = entry ? (entry.balance||'') : '';
   document.getElementById('pfeNote').value = entry ? (entry.note||'') : '';
   document.getElementById('deletePFEntryBtn').classList.toggle('hidden', !entry);
-  document.getElementById('pfeMovementSummary').innerHTML = '';
-  document.getElementById('overlayPFEntry').classList.remove('hidden');
-  document.getElementById('pfEntrySheet').classList.remove('hidden');
+  updatePFPreview();
+  openSheet('pfEntrySheet');
 }
 function closePFEntrySheet(){
-  document.getElementById('overlayPFEntry').classList.add('hidden');
-  document.getElementById('pfEntrySheet').classList.add('hidden');
+  closeSheet('pfEntrySheet');
 }
 function savePFEntry(){
   const date = document.getElementById('pfeDate').value || todayISO();
@@ -2099,9 +2684,10 @@ function savePFEntry(){
     savingsComp: parseFloat(document.getElementById('pfeSavingsComp').value) || 0,
     retirementComp: parseFloat(document.getElementById('pfeRetirementComp').value) || 0,
     boost: parseFloat(document.getElementById('pfeBoost').value) || 0,
-    balance: parseFloat(document.getElementById('pfeBalance').value) || 0,
+    balance: parseFloat(document.getElementById('pfeBalance').value) || pfFormComponents(),
     note: document.getElementById('pfeNote').value.trim()
   };
+  if(!entry.balance){ alert('Enter the balance, or at least one component.'); return; }
   if(editingPFEntryId){
     Object.assign(state.providentFund.find(e=>e.id===editingPFEntryId), entry);
   } else {
@@ -2109,8 +2695,8 @@ function savePFEntry(){
   }
   saveState();
   closePFEntrySheet();
-  openPFManageSheet();
   render();
+  showToast('Provident fund updated');
 }
 function deletePFEntry(){
   if(!editingPFEntryId) return;
@@ -2118,8 +2704,8 @@ function deletePFEntry(){
   state.providentFund = state.providentFund.filter(e=>e.id!==editingPFEntryId);
   saveState();
   closePFEntrySheet();
-  openPFManageSheet();
   render();
+  showToast('Provident fund updated');
 }
 /* ============================================================
    SAVINGS TAB (Provident Fund + TFSA + custom accounts)
@@ -2200,7 +2786,7 @@ function renderSavingsOverview(){
       <div class="savings-account-row" data-nav="account" data-account-id="${acc.id}">
         <div class="sa-icon">💰</div>
         <div class="sa-info">
-          <div class="sa-name">${acc.name}</div>
+          <div class="sa-name">${esc(acc.name)}</div>
           <div class="sa-badge ${acc.touchable?'liquid':'locked'}">${acc.touchable?'Accessible in an emergency':'Not accessible'}</div>
         </div>
         <div class="sa-balance mono">${fmtMoney(latest ? (latest.balance||0) : 0)}</div>
@@ -2244,7 +2830,7 @@ function renderSavingsAccountsPanel(){
       <div class="savings-account-row" data-account-id="${acc.id}">
         <div class="sa-icon">💰</div>
         <div class="sa-info">
-          <div class="sa-name">${acc.name}</div>
+          <div class="sa-name">${esc(acc.name)}</div>
           <div class="sa-badge ${acc.touchable?'liquid':'locked'}">${acc.touchable?'Accessible in an emergency':'Not accessible'}</div>
         </div>
         <div class="sa-balance mono">${fmtMoney(latest ? (latest.balance||0) : 0)}</div>
@@ -2256,19 +2842,16 @@ function renderSavingsAccountsPanel(){
   });
 }
 function openSavingsAccountEditSheet(accountId){
-  closeSavingsAccountDetailSheet();
   editingSavingsAccountId = accountId;
   const acc = accountId ? state.savingsAccounts.find(a=>a.id===accountId) : null;
   document.getElementById('savingsAccountEditTitle').textContent = acc ? 'Edit account' : 'New savings account';
   document.getElementById('saAccountName').value = acc ? acc.name : '';
   document.getElementById('saTouchableToggle').classList.toggle('on', acc ? acc.touchable : true);
   document.getElementById('deleteSavingsAccountBtn').classList.toggle('hidden', !acc);
-  document.getElementById('overlaySavingsAccount').classList.remove('hidden');
-  document.getElementById('savingsAccountEditSheet').classList.remove('hidden');
+  openSheet('savingsAccountEditSheet');
 }
 function closeSavingsAccountEditSheet(){
-  document.getElementById('overlaySavingsAccount').classList.add('hidden');
-  document.getElementById('savingsAccountEditSheet').classList.add('hidden');
+  closeSheet('savingsAccountEditSheet');
 }
 function saveSavingsAccount(){
   const name = document.getElementById('saAccountName').value.trim();
@@ -2304,7 +2887,7 @@ function openSavingsAccountDetailSheet(accountId){
   document.getElementById('savingsDetailTitle').textContent = acc.name;
   document.getElementById('savingsDetailBadge').innerHTML = `<span class="sa-badge ${acc.touchable?'liquid':'locked'}" style="font-size:12px;">${acc.touchable?'● Accessible in an emergency':'● Not accessible'}</span>`;
   const sorted = customSavingsAccountSorted(acc);
-  const points = sorted.slice(-24).map(e=>({value: e.balance||0, label: e.date}));
+  const points = sorted.slice(-24).map(e=>({value: e.balance||0, label: fmtDate(e.date)}));
   const chartWrap = document.getElementById('savingsDetailChart');
   const latestVal = sorted.length ? fmtMoney(sorted[sorted.length-1].balance||0) : '';
   chartWrap.innerHTML = `<div class="trend-card"><div class="trend-title"><span>Balance trend</span><span class="trend-latest">${latestVal}</span></div>${buildLineChartSVG(points, '#4FD1AE')}</div>`;
@@ -2321,8 +2904,8 @@ function openSavingsAccountDetailSheet(accountId){
       return `
         <div class="pf-row" data-id="${entry.id}">
           <div class="pf-row-info">
-            <div class="pf-row-date">${entry.date}</div>
-            <div class="pf-row-meta">${entry.comment||''}</div>
+            <div class="pf-row-date">${fmtDate(entry.date)}</div>
+            <div class="pf-row-meta">${esc(entry.comment||'')}</div>
           </div>
           <div>
             <div class="pf-row-balance mono">${fmtMoney(entry.balance||0)}</div>
@@ -2335,35 +2918,32 @@ function openSavingsAccountDetailSheet(accountId){
       row.onclick = ()=> openSavingsEntrySheet(row.dataset.id);
     });
   }
-  document.getElementById('overlaySavingsDetail').classList.remove('hidden');
-  document.getElementById('savingsAccountDetailSheet').classList.remove('hidden');
+  openSheet('savingsAccountDetailSheet');
 }
 function closeSavingsAccountDetailSheet(){
-  document.getElementById('overlaySavingsDetail').classList.add('hidden');
-  document.getElementById('savingsAccountDetailSheet').classList.add('hidden');
+  closeSheet('savingsAccountDetailSheet');
 }
 let editingSavingsEntryId = null;
 function openSavingsEntrySheet(entryId){
   editingSavingsEntryId = entryId;
   const acc = state.savingsAccounts.find(a=>a.id===currentSavingsAccountId);
   const entry = (acc && entryId) ? acc.entries.find(e=>e.id===entryId) : null;
+  document.getElementById('savingsEntryTitle').textContent = acc ? acc.name : 'Savings entry';
   document.getElementById('saeDate').value = entry ? entry.date : todayISO();
   document.getElementById('saeBalance').value = entry ? entry.balance : '';
   document.getElementById('saeComment').value = entry ? (entry.comment||'') : '';
   document.getElementById('deleteSavingsEntryBtn').classList.toggle('hidden', !entry);
-  document.getElementById('overlaySavingsEntry').classList.remove('hidden');
-  document.getElementById('savingsEntrySheet').classList.remove('hidden');
+  openSheet('savingsEntrySheet');
 }
 function closeSavingsEntrySheet(){
-  document.getElementById('overlaySavingsEntry').classList.add('hidden');
-  document.getElementById('savingsEntrySheet').classList.add('hidden');
+  closeSheet('savingsEntrySheet');
 }
 function saveSavingsEntry(){
   const acc = state.savingsAccounts.find(a=>a.id===currentSavingsAccountId);
   if(!acc) return;
   const date = document.getElementById('saeDate').value || todayISO();
   const balance = parseFloat(document.getElementById('saeBalance').value) || 0;
-  if(!balance){ alert('Enter the balance.'); return; }
+  if(document.getElementById('saeBalance').value.trim()===''){ alert('Enter the balance.'); return; }
   const comment = document.getElementById('saeComment').value.trim();
   if(editingSavingsEntryId){
     Object.assign(acc.entries.find(e=>e.id===editingSavingsEntryId), {date, balance, comment});
@@ -2373,7 +2953,8 @@ function saveSavingsEntry(){
   saveState();
   closeSavingsEntrySheet();
   render();
-  openSavingsAccountDetailSheet(acc.id);
+  if(sheetIsOpen('savingsAccountDetailSheet')) openSavingsAccountDetailSheet(acc.id);
+  showToast(`${acc.name} updated`);
 }
 function deleteSavingsEntry(){
   const acc = state.savingsAccounts.find(a=>a.id===currentSavingsAccountId);
@@ -2383,7 +2964,8 @@ function deleteSavingsEntry(){
   saveState();
   closeSavingsEntrySheet();
   render();
-  openSavingsAccountDetailSheet(acc.id);
+  if(sheetIsOpen('savingsAccountDetailSheet')) openSavingsAccountDetailSheet(acc.id);
+  showToast(`${acc.name} updated`);
 }
 /* ============================================================
    TFSA
@@ -2417,20 +2999,24 @@ function tfsaYearOnYearData(){
   });
   return Object.keys(sums).sort().map(label=>({label, value: sums[label]}));
 }
-function buildBarChartSVG(points, color){
+function buildBarChartSVG(points, color, opts){
+  const selected = opts && opts.selected;
   const width=320, height=110, padX=10, padY=22;
   if(points.length===0){
     return `<svg viewBox="0 0 ${width} ${height}"><text x="${width/2}" y="${height/2}" fill="var(--text-faint)" font-size="11" text-anchor="middle">No data yet</text></svg>`;
   }
-  const gap = 8;
+  const gap = points.length>14 ? 3 : 8;
+  const longest = Math.max(...points.map(p=>String(p.label).length));
+  const step = Math.ceil(points.length*(longest*5.6+4)/300);
   const max = Math.max(...points.map(p=>p.value), 1);
   const barW = (width - padX*2 - gap*(points.length-1)) / points.length;
   const bars = points.map((p,i)=>{
     const x = padX + i*(barW+gap);
     const barH = Math.max(2, (p.value/max) * (height-padY-12));
     const y = height-padY-barH;
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" rx="3"></rect>
-      <text x="${(x+barW/2).toFixed(1)}" y="${height-8}" font-size="9" fill="var(--text-muted)" text-anchor="middle">${p.label}</text>`;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" ${selected && p.key!==selected ? 'opacity="0.4"' : ''} rx="${Math.min(3,barW/2).toFixed(1)}"></rect>
+      ${(points.length-1-i)%step===0 ? `<text x="${(x+barW/2).toFixed(1)}" y="${height-8}" font-size="9" fill="${p.key && p.key===selected ? 'var(--text)' : 'var(--text-muted)'}" font-weight="${p.key && p.key===selected ? 700 : 400}" text-anchor="middle">${p.label}</text>` : ''}
+      <rect class="bc-hit" x="${(x-gap/2).toFixed(1)}" y="0" width="${(barW+gap).toFixed(1)}" height="${height}" fill="transparent" data-key="${p.key||''}" data-value="${p.value}" data-label="${p.label}"></rect>`;
   }).join('');
   return `<svg viewBox="0 0 ${width} ${height}">${bars}</svg>`;
 }
@@ -2464,7 +3050,7 @@ function buildDonutChart(segments){
 function renderTFSAReminderBanner(){
   const banner = document.getElementById('tfsaReminderBanner');
   const recurring = state.settings.tfsaRecurringAmount || 0;
-  if(!recurring){ banner.classList.add('hidden'); return; }
+  if(!recurring || state.settings.remindersEnabled===false){ banner.classList.add('hidden'); return; }
   const thisMonthKey = todayISO().slice(0,7);
   const hasEntryThisMonth = state.tfsa.some(e=> e.date.slice(0,7) === thisMonthKey);
   if(hasEntryThisMonth){ banner.classList.add('hidden'); return; }
@@ -2483,7 +3069,7 @@ function renderTFSASection(){
   } else {
     const { startKey } = ytdRangeKeys(referenceDate(), 0, startMonth);
     const yearContribution = tfsaYearContribution(0);
-    const threshold = state.settings.tfsaAnnualThreshold || 48000;
+    const threshold = state.settings.tfsaAnnualThreshold || 46000;
     const yearOver = yearContribution > threshold;
     const yearPct = Math.min(100, Math.round(yearContribution/threshold*100));
     const lifetime = tfsaLifetimeContribution();
@@ -2497,7 +3083,7 @@ function renderTFSASection(){
     card.classList.remove('hidden');
     card.innerHTML = `
       <div class="tfsa-title">Tax year — since ${monthNames[startMonth-1]} ${startKey.slice(0,4)}</div>
-      <div class="tfsa-row"><span>Current value (as of ${latest.date})</span><span class="value mono">${fmtMoney(latest.currentValue||0)}</span></div>
+      <div class="tfsa-row"><span>Current value (${fmtDate(latest.date)})</span><span class="value mono">${fmtMoney(latest.currentValue||0)}</span></div>
       <div class="tfsa-row"><span>Contributed this tax year</span><span class="value mono ${yearOver?'over':''}">${fmtMoney(yearContribution)} of ${fmtMoney(threshold)}</span></div>
       <div class="cat-progress-track"><div class="cat-progress-fill" style="width:${yearPct}%; background:${yearOver?'var(--danger)':'var(--accent)'};"></div></div>
       <div class="tfsa-row"><span>Lifetime contributions</span><span class="value mono ${lifetimeOver?'over':''}">${fmtMoney(lifetime)} of ${fmtMoney(lifetimeThreshold)}</span></div>
@@ -2512,7 +3098,7 @@ function renderTFSASection(){
     const latest = sorted[sorted.length-1];
     const lifetime = tfsaLifetimeContribution();
     const growth = (latest.currentValue||0) - lifetime;
-    const valuePoints = sorted.slice(-24).map(e=>({value: e.currentValue||0, label: e.date}));
+    const valuePoints = sorted.slice(-24).map(e=>({value: e.currentValue||0, label: fmtDate(e.date)}));
     const yoyData = tfsaYearOnYearData();
     const pieSegments = [
       {label:'Contributions', value: lifetime, color:'#6C8CF5'},
@@ -2537,8 +3123,8 @@ function renderTFSASection(){
       return `
         <div class="pf-row" data-id="${entry.id}">
           <div class="pf-row-info">
-            <div class="pf-row-date">${entry.date}</div>
-            <div class="pf-row-meta">${entry.capitalAdded ? 'Capital added '+fmtMoney(entry.capitalAdded) : 'No new capital'}${entry.comment ? ' · '+entry.comment : ''}</div>
+            <div class="pf-row-date">${fmtDate(entry.date)}</div>
+            <div class="pf-row-meta">${entry.capitalAdded ? 'Capital added '+fmtMoney(entry.capitalAdded) : 'No new capital'}${entry.comment ? ' · '+esc(entry.comment) : ''}</div>
           </div>
           <div>
             <div class="pf-row-balance mono">${fmtMoney(entry.currentValue||0)}</div>
@@ -2553,7 +3139,6 @@ function renderTFSASection(){
   }
 }
 document.getElementById('addTfsaCard').onclick = ()=> openTfsaEntrySheet(null);
-document.getElementById('addTfsaCardHistoric').onclick = ()=> openTfsaEntrySheet(null);
 document.querySelectorAll('#tfsaSubTabs .sub-tab-btn').forEach(btn=>{
   btn.onclick = ()=>{
     document.querySelectorAll('#tfsaSubTabs .sub-tab-btn').forEach(b=>b.classList.toggle('active', b===btn));
@@ -2571,13 +3156,11 @@ function openTfsaEntrySheet(entryId){
   document.getElementById('tfsaCapitalAdded').value = entry ? entry.capitalAdded : (state.settings.tfsaRecurringAmount || '');
   document.getElementById('tfsaComment').value = entry ? (entry.comment||'') : '';
   document.getElementById('deleteTfsaEntryBtn').classList.toggle('hidden', !entry);
-  document.getElementById('tfsaMovementSummary').innerHTML = '';
-  document.getElementById('overlayTfsaEntry').classList.remove('hidden');
-  document.getElementById('tfsaEntrySheet').classList.remove('hidden');
+  updateTfsaPreview();
+  openSheet('tfsaEntrySheet');
 }
 function closeTfsaEntrySheet(){
-  document.getElementById('overlayTfsaEntry').classList.add('hidden');
-  document.getElementById('tfsaEntrySheet').classList.add('hidden');
+  closeSheet('tfsaEntrySheet');
 }
 function saveTfsaEntry(){
   const date = document.getElementById('tfsaDate').value || todayISO();
@@ -2596,6 +3179,7 @@ function saveTfsaEntry(){
   saveState();
   closeTfsaEntrySheet();
   render();
+  showToast('TFSA updated');
 }
 function deleteTfsaEntry(){
   if(!editingTfsaEntryId) return;
@@ -2604,6 +3188,7 @@ function deleteTfsaEntry(){
   saveState();
   closeTfsaEntrySheet();
   render();
+  showToast('TFSA updated');
 }
 /* ============================================================
    BULK IMPORT (payslip history + provident fund history)
@@ -2704,12 +3289,7 @@ function splitDelimitedLine(line, delim){
   result.push(cur);
   return result.map(s=>s.trim());
 }
-function parseNum(str){
-  if(str==null) return 0;
-  const cleaned = String(str).replace(/[^0-9.\-]/g, '');
-  const n = parseFloat(cleaned);
-  return isNaN(n) ? 0 : n;
-}
+function parseNum(str){ return readNum(str, true); }
 function parseDateWithFormat(str, fmt){
   if(!str) return null;
   const trimmed = String(str).trim();
@@ -2813,12 +3393,10 @@ function openBulkImportSheet(mode){
   document.getElementById('biStep2Label').textContent = `Step 2 of ${totalSteps} — Match your columns`;
   document.getElementById('biStep3Label').textContent = bulkMode==='transactions' ? `Step 4 of ${totalSteps} — Confirm` : `Step 3 of ${totalSteps} — Confirm`;
   showBulkStep(1);
-  document.getElementById('overlayBulkImport').classList.remove('hidden');
-  document.getElementById('bulkImportSheet').classList.remove('hidden');
+  openSheet('bulkImportSheet');
 }
 function closeBulkImportSheet(){
-  document.getElementById('overlayBulkImport').classList.add('hidden');
-  document.getElementById('bulkImportSheet').classList.add('hidden');
+  closeSheet('bulkImportSheet');
 }
 function showBulkStep(n){
   document.getElementById('biStep1').classList.toggle('hidden', n!==1);
@@ -2858,7 +3436,7 @@ function parseBulkStep1(){
   const wrap = document.getElementById('biMappingRows');
   wrap.innerHTML = bulkHeaders.map((h,i)=>`
     <div class="map-row">
-      <div class="map-sample"><b>${h}</b>e.g. "${bulkRows[0][i]||''}"</div>
+      <div class="map-sample"><b>${esc(h)}</b>e.g. "${esc(bulkRows[0][i]||'')}"</div>
       <select class="text-input" data-col="${i}">
         ${fieldOptions.map(o=>`<option value="${o.value}" ${o.value===bulkMapping[i]?'selected':''}>${o.label}</option>`).join('')}
       </select>
@@ -2921,10 +3499,10 @@ function parseBulkStep2(){
       const escaped = catName.replace(/"/g,'&quot;');
       return `
         <div class="map-row">
-          <div class="map-sample"><b>${catName}</b>${count} row${count===1?'':'s'}</div>
+          <div class="map-sample"><b>${esc(catName)}</b>${count} row${count===1?'':'s'}</div>
           <select class="text-input" data-catname="${escaped}">
             <option value="__new__" ${!existingMatch?'selected':''}>+ Create new category</option>
-            ${state.categories.map(c=>`<option value="${c.id}" ${existingMatch && existingMatch.id===c.id ? 'selected':''}>${c.icon} ${c.name}</option>`).join('')}
+            ${state.categories.map(c=>`<option value="${c.id}" ${existingMatch && existingMatch.id===c.id ? 'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}
             <option value="__skip__">— Skip these rows —</option>
           </select>
         </div>
@@ -3037,7 +3615,7 @@ function parseBulkStep2(){
       (skipped>0 ? `, ${skipped} row${skipped===1?'':'s'} skipped (no pay amount detected).` : '.');
     document.getElementById('biPreviewRows').innerHTML = bulkParsedEntries.slice(0,10).map(e=>`
       <div class="preview-row">
-        <div><div class="pr-main">${e.date}</div><div class="pr-sub">${e.source}</div></div>
+        <div><div class="pr-main">${e.date}</div><div class="pr-sub">${esc(e.source)}</div></div>
         <div class="mono pr-main">${fmtMoney(e.amount)}</div>
       </div>
     `).join('') + (bulkParsedEntries.length>10 ? `<div class="preview-row pr-sub">…and ${bulkParsedEntries.length-10} more</div>` : '');
@@ -3056,7 +3634,7 @@ function parseBulkStepCat(){
   });
   Object.values(mapping).filter(m=>m.action==='new').forEach(m=>{
     const color = COLOR_PALETTE[state.categories.length % COLOR_PALETTE.length];
-    const newCat = { id: uid(), name: m.newName, icon:'💳', color, budget:0, defaultPayment:'None', fields:['',''] };
+    const newCat = { id: uid(), name: m.newName, icon:'💳', color, budget:0, defaultPayment:'None', vehicleMode:'none', fields:['',''] };
     state.categories.push(newCat);
     m.categoryId = newCat.id;
   });
@@ -3083,7 +3661,7 @@ function parseBulkStepCat(){
     const cat = state.categories.find(c=>c.id===e.categoryId);
     return `
       <div class="preview-row">
-        <div><div class="pr-main">${cat?cat.icon+' ':''}${cat?cat.name:'?'}</div><div class="pr-sub">${e.date}${e.comment?' · '+e.comment:''}</div></div>
+        <div><div class="pr-main">${cat?cat.icon+' ':''}${cat?cat.name:'?'}</div><div class="pr-sub">${e.date}${e.comment?' · '+esc(e.comment):''}</div></div>
         <div class="mono pr-main">${fmtMoney(e.amount)}</div>
       </div>
     `;
@@ -3109,32 +3687,53 @@ function confirmBulkImport(){
     viewDate = new Date(y, m-1, 1);
   }
   render();
-  if(bulkMode==='pf') openPFManageSheet();
-  if(bulkMode==='transactions'){
-    document.querySelector('[data-view="spending"]').click();
-  }
+  closeSettingsSheet();
+  goTo('overview', bulkMode==='transactions' ? 'spending' : bulkMode==='payslip' ? 'income' : 'tfsa');
+  if(bulkMode==='pf' || bulkMode==='tfsa') switchSavingsView(bulkMode);
   const modeLabels = { pf:'provident fund', tfsa:'TFSA', payslip:'payslip', transactions:'expense' };
-  alert(`Imported ${bulkParsedEntries.length} ${modeLabels[bulkMode]} entries. Showing ${monthKey(viewDate)} — use the month arrows to browse the rest.`);
+  alert(`Imported ${bulkParsedEntries.length} ${modeLabels[bulkMode]} ${bulkParsedEntries.length===1?'entry':'entries'}.${bulkMode==='transactions' ? ` Showing ${monthName(monthKey(viewDate))}. Use the month arrows to see the rest.` : ''}`);
 }
 /* ============================================================
    TRANSACTION SHEET
    ============================================================ */
 let currentAmount = '0';
+let amountFresh = false;      // true when a loaded amount should be replaced by the next digit
 let activeCategoryId = null;
 let editingTxnId = null;
+let txnEditReturn = null;     // tab to go back to after an edit
+let pendingDue = null;        // the due item being captured
+let txnTab = 'add';
+document.querySelectorAll('#txnTabs .sub-tab-btn').forEach(b=> b.onclick = ()=>{
+  if(b.dataset.txntab==='add' && txnTab!=='add' && !editingTxnId) document.getElementById('txnSheet').scrollTop = 0;
+  showTxnTab(b.dataset.txntab);
+});
+function showTxnTab(tab){
+  txnTab = tab;
+  document.querySelectorAll('#txnTabs .sub-tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.txntab===tab));
+  ['add','history','insights'].forEach(k=> document.getElementById('txnPanel_'+k).classList.toggle('hidden', k!==tab));
+  if(tab==='history') renderCategoryHistory();
+  if(tab==='insights') renderInsights();
+}
 function openTxnSheet(catId){
-  activeCategoryId = catId;
-  editingTxnId = null;
   const cat = state.categories.find(c=>c.id===catId);
   if(!cat) return;
+  activeCategoryId = catId;
+  document.getElementById('txnCatIcon').textContent = cat.icon;
+  document.getElementById('txnCatName').textContent = cat.name;
+  document.querySelector('#txnTabs [data-txntab="insights"]').classList.toggle('hidden', !tracksVehicle(cat));
+  histKey = monthKey(currentMode==='overview' ? viewDate : new Date());
+  insVehKey = null;
+  resetTxnForm(cat);
+  showTxnTab('add');
+  openSheet('txnSheet');
+}
+function resetTxnForm(cat){
+  editingTxnId = null; txnEditReturn = null; pendingDue = null; amountFresh = false;
   currentAmount = '0';
   document.getElementById('amtValue').textContent = '0.00';
   document.getElementById('amtCurrencySymbol').textContent = state.settings.currency || 'R';
-  document.getElementById('txnCatIcon').textContent = cat.icon;
-  document.getElementById('txnCatName').textContent = cat.name;
   document.getElementById('txnDate').value = todayISO();
   document.getElementById('txnComment').value = '';
-  document.getElementById('deleteTxnBtn').classList.add('hidden');
   document.getElementById('repeatToggle').classList.remove('on');
   document.getElementById('excludeToggle').classList.remove('on');
   document.getElementById('reminderDate').value = '';
@@ -3143,14 +3742,27 @@ function openTxnSheet(catId){
   document.getElementById('locBtn').classList.remove('got');
   renderPaymentChips(cat.defaultPayment);
   renderCustomFields(cat);
+  const v = defaultVehicleFor(cat);
+  renderVehicleChips(cat, v ? v.id : null);
+  updateFuelPreview();
   renderTxnHistory(cat.id);
-  document.getElementById('overlayTxn').classList.remove('hidden');
-  document.getElementById('txnSheet').classList.remove('hidden');
+  setTxnEditUI(null);
 }
-function closeTxnSheet(){
-  document.getElementById('overlayTxn').classList.add('hidden');
-  document.getElementById('txnSheet').classList.add('hidden');
+function setTxnEditUI(t){
+  document.getElementById('txnEditBar').classList.toggle('hidden', !t);
+  document.getElementById('txnEditText').textContent = t ? `Editing entry from ${fmtDate(t.date)}` : '';
+  document.querySelector('#txnTabs [data-txntab="add"]').textContent = t ? 'Edit entry' : 'Add new';
+  document.getElementById('saveTxnBtn').textContent = t ? 'Save changes' : 'Save transaction';
+  document.getElementById('deleteTxnBtn').classList.toggle('hidden', !t);
+  document.getElementById('txnRecentWrap').classList.toggle('hidden', !!t);
 }
+function cancelTxnEdit(){
+  const back = txnEditReturn;
+  resetTxnForm(state.categories.find(c=>c.id===activeCategoryId));
+  delete document.getElementById('txnSheet').dataset.dirty;
+  showTxnTab(back || 'add');
+}
+function closeTxnSheet(){ closeSheet('txnSheet'); }
 function renderPaymentChips(selected){
   const wrap = document.getElementById('paymentChips');
   wrap.innerHTML = PAYMENT_METHODS.map(m=>`<button type="button" class="chip ${m===selected?'active':''}" data-pm="${m}"><span class="chip-icon">${pmIcon(m)}</span>${m}</button>`).join('');
@@ -3170,71 +3782,74 @@ function getSelectedPayment(){
 }
 function renderCustomFields(cat){
   const wrap = document.getElementById('customFieldsWrap');
-  wrap.innerHTML = '';
-  (cat.fields||['','']).forEach((label,i)=>{
-    if(!label) return;
-    wrap.innerHTML += `
-      <div class="field-group">
-        <label class="field-label">${label}</label>
-        <input class="text-input" id="customField_${i}" inputmode="decimal" placeholder="Enter ${label.toLowerCase()}">
-      </div>`;
-  });
+  const ix = fuelIdx(cat);
+  wrap.innerHTML = (cat.fields||['','']).map((label,i)=> !label ? '' : `
+      <div class="field-group" style="margin-bottom:0;">
+        <label class="field-label" for="customField_${i}">${esc(label)}</label>
+        <input class="text-input" id="customField_${i}" ${(i===ix.km||i===ix.l)?'inputmode="decimal"':''} autocomplete="off" placeholder="Enter ${esc(label.toLowerCase())}">
+      </div>`).join('');
+  const n = wrap.children.length;
+  wrap.className = n===2 ? 'two-col' : '';
+  wrap.style.marginBottom = n ? '14px' : '0';
+  wrap.querySelectorAll('input').forEach(el=> el.addEventListener('input', updateFuelPreview));
 }
+document.getElementById('txnDate').addEventListener('change', updateFuelPreview);
 function fillCustomFields(values){
-  if(!values) return;
-  values.forEach((v,i)=>{
+  (values||[]).forEach((v,i)=>{
     const el = document.getElementById('customField_'+i);
     if(el) el.value = v;
   });
+  updateFuelPreview();
 }
 function renderTxnHistory(catId){
-  const list = state.transactions.filter(t=>t.categoryId===catId).sort((a,b)=> b.date.localeCompare(a.date)).slice(0,8);
+  const list = state.transactions.filter(t=>t.categoryId===catId).sort((a,b)=> (b.date||'').localeCompare(a.date||'') || (b.createdAt||0)-(a.createdAt||0)).slice(0,5);
   const wrap = document.getElementById('txnHistory');
   if(list.length===0){ wrap.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);">No transactions yet.</div>'; return; }
-  wrap.innerHTML = list.map(t=>`
-    <div class="txn-row" data-id="${t.id}">
-      <div class="txn-info">
-        <div class="txn-comment">${t.comment || '(no comment)'}</div>
-        <div class="txn-meta">${t.date} · ${pmIcon(t.paymentMethod)} ${t.paymentMethod}${t.location? ' · 📍':''}${t.repeat?' · ↻ repeat':''}</div>
-      </div>
-      <div class="txn-amt mono ${t.excluded?'excluded':''}">${fmtMoney(t.amount)}</div>
-    </div>
-  `).join('');
-  wrap.querySelectorAll('.txn-row').forEach(row=>{
-    row.onclick = ()=> loadTxnForEdit(row.dataset.id);
-  });
+  wrap.innerHTML = list.map(t=>txnRowHTML(t)).join('') + '<button class="plain-btn" style="margin-top:10px;" id="seeAllTxns">See all months</button>';
+  document.getElementById('seeAllTxns').onclick = ()=>{ showTxnTab('history'); document.getElementById('txnSheet').scrollTop = 0; };
+  wrap.querySelectorAll('.txn-row').forEach(row=> row.onclick = ()=> loadTxnForEdit(row.dataset.id, null));
 }
-function loadTxnForEdit(id){
+function loadTxnForEdit(id, returnTab){
   const t = state.transactions.find(x=>x.id===id);
-  if(!t) return;
+  const cat = t && state.categories.find(c=>c.id===t.categoryId);
+  if(!cat) return;
+  resetTxnForm(cat);
   editingTxnId = id;
-  const cat = state.categories.find(c=>c.id===t.categoryId);
+  txnEditReturn = returnTab || null;
   currentAmount = t.amount.toFixed(2);
+  amountFresh = true;
   document.getElementById('amtValue').textContent = currentAmount;
   document.getElementById('txnDate').value = t.date;
   document.getElementById('txnComment').value = t.comment||'';
   setPaymentChip(t.paymentMethod);
+  renderVehicleChips(cat, t.vehicleId||null);
   fillCustomFields(t.customValues);
   document.getElementById('repeatToggle').classList.toggle('on', !!t.repeat);
   document.getElementById('excludeToggle').classList.toggle('on', !!t.excluded);
   document.getElementById('reminderDate').value = t.reminderDate || '';
-  document.getElementById('deleteTxnBtn').classList.remove('hidden');
   lastLocation = t.location || null;
   document.getElementById('locBtn').textContent = lastLocation ? `📍 ${lastLocation.label}` : '📍 Add location';
   document.getElementById('locBtn').classList.toggle('got', !!lastLocation);
+  setTxnEditUI(t);
+  showTxnTab('add');
+  document.getElementById('txnSheet').scrollTop = 0;
 }
 document.querySelectorAll('#keypad button').forEach(btn=>{
   btn.onclick = ()=>{
     const k = btn.dataset.k;
     if(k==='back'){
       currentAmount = currentAmount.length>1 ? currentAmount.slice(0,-1) : '0';
-    } else if(k==='.'){
-      if(!currentAmount.includes('.')) currentAmount += '.';
     } else {
-      if(currentAmount==='0') currentAmount = k;
+      if(amountFresh) currentAmount = '0';
+      if(k==='.'){
+        if(!currentAmount.includes('.')) currentAmount += '.';
+      } else if(currentAmount==='0') currentAmount = k;
       else if(!(currentAmount.includes('.') && currentAmount.split('.')[1].length>=2)) currentAmount += k;
     }
+    amountFresh = false;
+    document.getElementById('txnSheet').dataset.dirty = '1';
     document.getElementById('amtValue').textContent = currentAmount;
+    updateFuelPreview();
   };
 });
 function toggleSwitch(id){
@@ -3265,48 +3880,59 @@ function saveTransaction(){
   const cat = state.categories.find(c=>c.id===activeCategoryId);
   const amount = parseFloat(currentAmount || '0');
   if(!amount || amount<=0){ alert('Enter an amount first.'); return; }
+  const existing = editingTxnId ? state.transactions.find(x=>x.id===editingTxnId) : null;
   const customValues = (cat.fields||['','']).map((label,i)=>{
     const el = document.getElementById('customField_'+i);
-    return el ? el.value : '';
+    return el ? el.value.trim() : ((existing && existing.customValues && existing.customValues[i]) || '');
   });
+  // Empty comment, or one the app filled in earlier: use the custom fields instead
+  let comment = document.getElementById('txnComment').value.trim();
+  if(!comment || (existing && comment===autoComment(cat, existing.customValues))) comment = autoComment(cat, customValues);
   const repeat = document.getElementById('repeatToggle').classList.contains('on');
-  const excluded = document.getElementById('excludeToggle').classList.contains('on');
-  const reminderDate = document.getElementById('reminderDate').value || null;
-  if(editingTxnId){
-    const t = state.transactions.find(x=>x.id===editingTxnId);
-    Object.assign(t, {
-      amount, date: document.getElementById('txnDate').value,
-      comment: document.getElementById('txnComment').value,
-      paymentMethod: getSelectedPayment(),
-      customValues, repeat, excluded, reminderDate,
-      location: lastLocation
-    });
+  const fields = {
+    amount, comment, customValues, repeat,
+    date: document.getElementById('txnDate').value || todayISO(),
+    paymentMethod: getSelectedPayment(),
+    excluded: document.getElementById('excludeToggle').classList.contains('on'),
+    reminderDate: document.getElementById('reminderDate').value || null,
+    vehicleId: tracksVehicle(cat) ? selectedVehicleId : ((existing && existing.vehicleId) || null),
+    location: lastLocation
+  };
+  if(existing){
+    // Switching a repeat off ends the whole series, not only this month's copy
+    if(existing.repeat && !repeat){ const k = seriesKey(existing); state.transactions.forEach(t=>{ if(t.repeat && seriesKey(t)===k) t.repeat = false; }); }
+    Object.assign(existing, fields);
   } else {
-    state.transactions.push({
-      id: uid(),
-      seriesId: null,
-      categoryId: cat.id,
-      amount,
-      date: document.getElementById('txnDate').value,
-      comment: document.getElementById('txnComment').value,
-      paymentMethod: getSelectedPayment(),
-      customValues,
-      location: lastLocation,
-      repeat, excluded, reminderDate,
-      createdAt: Date.now()
-    });
+    let seriesId = null;
+    if(pendingDue){
+      const src = state.transactions.find(t=>t.id===pendingDue.sourceId);
+      if(pendingDue.repeat && src){
+        const k = seriesKey(src);
+        state.transactions.forEach(t=>{ if(t.repeat && seriesKey(t)===k) t.seriesId = k; });
+        seriesId = k;
+        if(!repeat) state.transactions.forEach(t=>{ if(t.seriesId===k) t.repeat = false; });
+      }
+      state.dismissedDue[pendingDue.key] = 1;
+    }
+    state.transactions.push(Object.assign({ id: uid(), seriesId, categoryId: cat.id, createdAt: Date.now() }, fields));
   }
-  saveState();
-  closeTxnSheet();
+  if(!saveState()) return;
+  const back = existing ? txnEditReturn : null;
   render();
+  if(back){ resetTxnForm(cat); histKey = fields.date.slice(0,7); showTxnTab(back); delete document.getElementById('txnSheet').dataset.dirty; }
+  else closeTxnSheet();
+  showToast(existing ? 'Changes saved' : `${fmtMoney(amount)} saved to ${cat.name}`);
 }
 function deleteTransaction(){
   if(!editingTxnId) return;
   if(!confirm('Delete this transaction?')) return;
   state.transactions = state.transactions.filter(t=>t.id!==editingTxnId);
   saveState();
-  closeTxnSheet();
+  const back = txnEditReturn;
   render();
+  if(back){ resetTxnForm(state.categories.find(c=>c.id===activeCategoryId)); showTxnTab(back); }
+  else closeTxnSheet();
+  showToast('Transaction deleted');
 }
 /* ============================================================
    CATEGORY SHEET
@@ -3324,17 +3950,36 @@ function openCatSheet(catId){
   document.getElementById('catField1').value = cat && cat.fields ? cat.fields[0] : '';
   document.getElementById('catField2').value = cat && cat.fields ? cat.fields[1] : '';
   selectedColor = cat ? cat.color : COLOR_PALETTE[0];
+  document.getElementById('catVehicleMode').value = (cat && cat.vehicleMode) || 'none';
+  document.getElementById('catKmMode').value = (cat && cat.kmMode) || 'auto';
+  fillCatVehicleSelect(cat ? cat.defaultVehicleId : '');
+  syncCatVehicleUI(false);
   updateIconPreview();
   renderIconGrid();
   renderColorSwatches();
   renderCatPaymentChips(cat ? cat.defaultPayment : 'None');
   document.getElementById('deleteCatBtn').classList.toggle('hidden', !cat);
-  document.getElementById('overlayCat').classList.remove('hidden');
-  document.getElementById('catSheet').classList.remove('hidden');
+  openSheet('catSheet');
+}
+function fillCatVehicleSelect(selected){
+  const def = activeVehicles().find(v=>v.id===state.settings.defaultVehicleId);
+  document.getElementById('catDefaultVehicle').innerHTML = `<option value="">${def ? 'App default: '+esc(def.reg) : 'App default'}</option>` +
+    activeVehicles().map(v=>`<option value="${v.id}" ${v.id===selected?'selected':''}>${esc(vehicleLabel(v))}</option>`).join('');
+}
+function syncCatVehicleUI(changed){
+  const mode = document.getElementById('catVehicleMode').value;
+  document.getElementById('catVehicleOpts').classList.toggle('hidden', mode==='none');
+  document.getElementById('catKmModeWrap').classList.toggle('hidden', mode!=='fuel');
+  // Fuel needs a kilometres field and a litres field, so fill in any empty ones
+  if(changed && mode==='fuel'){
+    const f = [document.getElementById('catField1'), document.getElementById('catField2')];
+    const ix = fuelIdx({ fields:f.map(x=>x.value) });
+    if(ix.km<0){ const e = f.find((x,i)=>!x.value.trim() && i!==ix.l); if(e) e.value = 'Kilometres'; }
+    if(fuelIdx({ fields:f.map(x=>x.value) }).l<0){ const e = f.find(x=>!x.value.trim()); if(e) e.value = 'Litres'; }
+  }
 }
 function closeCatSheet(){
-  document.getElementById('overlayCat').classList.add('hidden');
-  document.getElementById('catSheet').classList.add('hidden');
+  closeSheet('catSheet');
 }
 document.getElementById('catIconInput').addEventListener('input', ()=>{ updateIconPreview(); renderIconGrid(); });
 function updateIconPreview(){
@@ -3375,15 +4020,23 @@ function saveCategory(){
   const warnPct = Math.min(100, Math.max(1, parseInt(document.getElementById('catWarnInput').value) || 80));
   const defaultPayment = document.querySelector('#catPaymentChips .chip.active')?.dataset.pm || 'None';
   const fields = [document.getElementById('catField1').value.trim(), document.getElementById('catField2').value.trim()];
+  const vehicleMode = document.getElementById('catVehicleMode').value;
+  const vehicleOpts = { vehicleMode, kmMode: document.getElementById('catKmMode').value, defaultVehicleId: document.getElementById('catDefaultVehicle').value || null };
+  const ix = fuelIdx({ fields });
+  if(vehicleMode==='fuel' && (ix.km<0 || ix.l<0)){ alert('Fuel tracking needs one custom field for kilometres and one for litres. Rename the custom fields, for example "Kilometres" and "Litres".'); return; }
+  let turnedOn = false;
   if(editingCatId){
     const cat = state.categories.find(c=>c.id===editingCatId);
-    Object.assign(cat, {name, icon, color:selectedColor, budget, warnPct, defaultPayment, fields});
+    turnedOn = !tracksVehicle(cat) && vehicleMode!=='none';
+    Object.assign(cat, {name, icon, color:selectedColor, budget, warnPct, defaultPayment, fields}, vehicleOpts);
   } else {
-    state.categories.push({ id: uid(), name, icon, color:selectedColor, budget, warnPct, defaultPayment, fields });
+    state.categories.push(Object.assign({ id: uid(), name, icon, color:selectedColor, budget, warnPct, defaultPayment, fields }, vehicleOpts));
   }
   saveState();
   closeCatSheet();
+  if(turnedOn && activeVehicles().length===1) offerLinkHistory(activeVehicles()[0]);
   render();
+  showToast(`${name} saved`);
 }
 function deleteCategory(){
   if(!editingCatId) return;
@@ -3397,89 +4050,132 @@ function deleteCategory(){
 /* ============================================================
    SETTINGS SHEET
    ============================================================ */
-document.getElementById('settingsBtn').onclick = ()=>{
-  document.getElementById('currencyInput').value = state.settings.currency || 'R';
-  document.getElementById('categorySortInput').value = state.settings.categorySortMode || 'manual';
-  document.getElementById('pfDefaultPctInput').value = state.settings.providentFundDefaultPct || '';
-  document.getElementById('taxYearStartInput').value = state.settings.taxYearStartMonth || 3;
-  document.getElementById('tfsaThresholdInput').value = state.settings.tfsaAnnualThreshold || 48000;
-  document.getElementById('tfsaLifetimeThresholdInput').value = state.settings.tfsaLifetimeThreshold || 500000;
-  document.getElementById('tfsaRecurringInput').value = state.settings.tfsaRecurringAmount || '';
-  document.getElementById('tfsaTouchableToggle').classList.toggle('on', state.settings.tfsaTouchable !== false);
-  ['pf','tfsa','savingsAccounts'].forEach(key=>{
-    const enabled = state.settings.sectionsEnabled?.[key] !== false;
-    document.getElementById('sectionToggle_'+key).classList.toggle('on', enabled);
-    document.getElementById('sectionBody_'+key).classList.toggle('section-off', !enabled);
+function showSettingsPage(page){
+  document.querySelectorAll('#settingsSheet .set-page').forEach(p=>{
+    const on = p.dataset.page===page;
+    p.classList.toggle('hidden', !on);
+    if(on) document.getElementById('settingsTitle').textContent = p.dataset.title || 'Settings';
   });
-  document.getElementById('importRow_tfsa').classList.toggle('hidden', state.settings.sectionsEnabled?.tfsa === false);
-  document.getElementById('importRow_pf').classList.toggle('hidden', state.settings.sectionsEnabled?.pf === false);
-  document.getElementById('overlaySettings').classList.remove('hidden');
-  document.getElementById('settingsSheet').classList.remove('hidden');
-};
+  document.getElementById('settingsBack').classList.toggle('hidden', page==='main');
+  document.getElementById('settingsSheet').scrollTop = 0;
+  refreshSettingsText();
+}
+document.getElementById('settingsBtn').onclick = openSettingsSheet;
+function openSettingsSheet(){
+  const s = state.settings;
+  document.getElementById('currencyInput').value = s.currency || 'R';
+  document.getElementById('categorySortInput').value = s.categorySortMode || 'manual';
+  document.getElementById('pfDefaultPctInput').value = s.providentFundDefaultPct || '';
+  document.getElementById('taxYearStartInput').value = s.taxYearStartMonth || 3;
+  document.getElementById('tfsaThresholdInput').value = s.tfsaAnnualThreshold || 48000;
+  document.getElementById('tfsaLifetimeThresholdInput').value = s.tfsaLifetimeThreshold || 500000;
+  document.getElementById('tfsaRecurringInput').value = s.tfsaRecurringAmount || '';
+  document.getElementById('tfsaTouchableToggle').classList.toggle('on', s.tfsaTouchable !== false);
+  document.getElementById('remindersToggle').classList.toggle('on', s.remindersEnabled !== false);
+  ['pf','tfsa','savingsAccounts'].forEach(key=>{
+    const on = s.sectionsEnabled[key] !== false;
+    document.getElementById('sectionToggle_'+key).classList.toggle('on', on);
+    document.getElementById('sectionBody_'+key).classList.toggle('hidden', !on);
+  });
+  showSettingsPage('main');
+  openSheet('settingsSheet');
+}
+function refreshSettingsText(){
+  const s = state.settings, on = s.sectionsEnabled, set = (k,t)=> document.getElementById('setSub_'+k).textContent = t;
+  const vs = activeVehicles();
+  set('general', `${s.currency||'R'}, tax year from ${MONTHS_LONG[(s.taxYearStartMonth||3)-1]}`);
+  set('vehicles', vs.length ? vs.map(v=>v.reg).join(', ') : 'Add your registration number');
+  set('pf', on.pf===false ? 'Off' : s.providentFundDefaultPct ? `On, ${s.providentFundDefaultPct}% contribution` : 'On');
+  set('tfsa', on.tfsa===false ? 'Off' : `On, limit ${fmtMoney(s.tfsaAnnualThreshold)} a year`);
+  set('savingsAccounts', on.savingsAccounts===false ? 'Off' : `On, ${state.savingsAccounts.length} account${state.savingsAccounts.length===1?'':'s'}`);
+  set('backup', s.lastBackupAt ? `Last backup ${fmtDate(toLocalISO(new Date(s.lastBackupAt)))}` : 'No backup recorded yet');
+  document.getElementById('importRow_tfsa').classList.toggle('hidden', on.tfsa===false);
+  document.getElementById('importRow_pf').classList.toggle('hidden', on.pf===false);
+  const list = document.getElementById('vehiclesList');
+  list.innerHTML = state.vehicles.length ? '<div class="set-group">'+state.vehicles.map(v=>{
+    const n = state.transactions.filter(t=>t.vehicleId===v.id).length;
+    return `<button class="set-row" data-veh="${v.id}" style="${v.archived?'opacity:0.55;':''}"><span class="set-ic">🚗</span><span class="set-txt">${esc(v.reg)}${s.defaultVehicleId===v.id?'<span class="badge">Default</span>':''}<small>${[v.name?esc(v.name):'', v.archived?'Removed':'', `${n} entr${n===1?'y':'ies'}`].filter(Boolean).join(' · ')}</small></span><span class="set-chev">›</span></button>`;
+  }).join('')+'</div>' : '';
+  list.querySelectorAll('[data-veh]').forEach(b=> b.onclick = ()=> openVehicleSheet(b.dataset.veh));
+}
 function toggleSettingsSection(key){
   const toggle = document.getElementById('sectionToggle_'+key);
   toggle.classList.toggle('on');
-  const enabled = toggle.classList.contains('on');
-  document.getElementById('sectionBody_'+key).classList.toggle('section-off', !enabled);
-  if(key==='tfsa') document.getElementById('importRow_tfsa').classList.toggle('hidden', !enabled);
-  if(key==='pf') document.getElementById('importRow_pf').classList.toggle('hidden', !enabled);
+  document.getElementById('sectionBody_'+key).classList.toggle('hidden', !toggle.classList.contains('on'));
+  commitSettings();
 }
-function closeSettingsSheet(){
-  state.settings.currency = document.getElementById('currencyInput').value.trim() || 'R';
-  state.settings.categorySortMode = document.getElementById('categorySortInput').value || 'manual';
-  state.settings.providentFundDefaultPct = parseFloat(document.getElementById('pfDefaultPctInput').value) || null;
-  state.settings.taxYearStartMonth = parseInt(document.getElementById('taxYearStartInput').value) || 3;
-  state.settings.tfsaAnnualThreshold = parseFloat(document.getElementById('tfsaThresholdInput').value) || 48000;
-  state.settings.tfsaLifetimeThreshold = parseFloat(document.getElementById('tfsaLifetimeThresholdInput').value) || 500000;
-  state.settings.tfsaRecurringAmount = parseFloat(document.getElementById('tfsaRecurringInput').value) || 0;
-  state.settings.tfsaTouchable = document.getElementById('tfsaTouchableToggle').classList.contains('on');
-  state.settings.sectionsEnabled = {
-    pf: document.getElementById('sectionToggle_pf').classList.contains('on'),
-    tfsa: document.getElementById('sectionToggle_tfsa').classList.contains('on'),
-    savingsAccounts: document.getElementById('sectionToggle_savingsAccounts').classList.contains('on')
-  };
+// Settings save as soon as they change, so nothing is lost if the app is swiped away
+function commitSettings(){
+  const s = state.settings, val = id=> document.getElementById(id).value, isOn = id=> document.getElementById(id).classList.contains('on');
+  s.currency = val('currencyInput').trim() || 'R';
+  s.categorySortMode = val('categorySortInput') || 'manual';
+  s.providentFundDefaultPct = parseFloat(val('pfDefaultPctInput')) || null;
+  s.taxYearStartMonth = parseInt(val('taxYearStartInput')) || 3;
+  s.tfsaAnnualThreshold = parseFloat(val('tfsaThresholdInput')) || 48000;
+  s.tfsaLifetimeThreshold = parseFloat(val('tfsaLifetimeThresholdInput')) || 500000;
+  s.tfsaRecurringAmount = parseFloat(val('tfsaRecurringInput')) || 0;
+  s.tfsaTouchable = isOn('tfsaTouchableToggle');
+  s.remindersEnabled = isOn('remindersToggle');
+  s.sectionsEnabled = { pf:isOn('sectionToggle_pf'), tfsa:isOn('sectionToggle_tfsa'), savingsAccounts:isOn('sectionToggle_savingsAccounts') };
   saveState();
-  document.getElementById('overlaySettings').classList.add('hidden');
-  document.getElementById('settingsSheet').classList.add('hidden');
+  refreshSettingsText();
   render();
 }
-document.getElementById('overlaySettings').onclick = closeSettingsSheet;
-function requestNotifPermission(){
-  if(!('Notification' in window)){ alert('Notifications are not supported in this browser.'); return; }
-  Notification.requestPermission().then(perm=>{
-    if(perm==='granted'){
-      document.getElementById('notifBtn').textContent = '🔔 Reminders enabled';
-      new Notification('Budget and Finance PRO', {body:'You will see capture reminders when you open the app.'});
-    }
-  });
+document.getElementById('settingsSheet').addEventListener('change', commitSettings);
+function closeSettingsSheet(){
+  if(!sheetIsOpen('settingsSheet')) return;
+  commitSettings();
+  closeSheet('settingsSheet');
 }
 /* ============================================================
    EXPORT / IMPORT
    ============================================================ */
-function exportData(){
-  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
+// On the iPhone this opens the share sheet ("Save to Files"); elsewhere it downloads the file.
+async function deliverFile(name, text, type){
+  const file = new File([text], name, { type });
+  if(navigator.maxTouchPoints>0 && navigator.canShare && navigator.canShare({ files:[file] })){
+    try{ await navigator.share({ files:[file] }); return true; }
+    catch(e){ if(e.name==='AbortError') return false; }
+  }
+  const url = URL.createObjectURL(file);
   const a = document.createElement('a');
-  const stamp = todayISO();
-  a.href = url;
-  a.download = `budget-finance-pro-backup-${stamp}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 60000);
+  return true;
+}
+async function exportData(){
+  const ok = await deliverFile(`budget-finance-pro-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+  if(!ok) return;
+  state.settings.lastBackupAt = Date.now();
+  saveState(); refreshSettingsText(); render();
+  showToast('Backup created');
+}
+function exportCSV(){
+  const q = v=> '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows = [['Date','Category','Amount','Payment method','Comment','Custom field 1','Custom field 2','Vehicle','Excluded']].concat(
+    state.transactions.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(t=>{
+      const c = state.categories.find(x=>x.id===t.categoryId), v = t.vehicleId && vehicleById(t.vehicleId), cv = t.customValues||[];
+      return [t.date, c?c.name:'Deleted category', t.amount.toFixed(2), t.paymentMethod, txnLabel(t)==='(no comment)'?'':txnLabel(t), cv[0], cv[1], v?v.reg:'', t.excluded?'yes':'no'];
+    }));
+  deliverFile(`budget-finance-pro-expenses-${todayISO()}.csv`, '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'), 'text/csv');
 }
 document.getElementById('importFile').onchange = (e)=>{
   const file = e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
   reader.onload = ()=>{
-    try{
-      const data = JSON.parse(reader.result);
-      if(!data.categories || !data.transactions){ alert('This file does not look like a Budget and Finance PRO backup.'); return; }
-      if(!confirm('This will replace all data currently on this device with the backup file. Continue?')) return;
-      state = data;
-      saveState();
-      render();
-      alert('Backup imported.');
-    }catch(err){ alert('Could not read that file: ' + err.message); }
+    let data;
+    try{ data = JSON.parse(reader.result); }catch(err){ alert('Could not read that file: ' + err.message); return; }
+    if(!data || !Array.isArray(data.categories) || !Array.isArray(data.transactions)){ alert('This file does not look like a Budget and Finance PRO backup.'); return; }
+    if(!confirm(`Replace everything in the app with this backup? It has ${data.transactions.length} transactions.`)) return;
+    const before = state;
+    state = data;
+    migrateState();
+    if(!saveState()){ state = before; return; }
+    openSettingsSheet();
+    render();
+    alert('Backup restored.');
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -3488,6 +4184,18 @@ document.getElementById('importFile').onchange = (e)=>{
    INIT
    ============================================================ */
 render();
+/* ---- Offline mode: sw.js (same folder) keeps a copy of the app on this device ---- */
+(async function setUpOffline(){
+  const show = t=> document.getElementById('offlineStatus').textContent = 'Offline mode: ' + t;
+  if(!('serviceWorker' in navigator) || !location.protocol.startsWith('http')){ show('not available in this browser.'); return; }
+  navigator.serviceWorker.ready.then(()=> show('ready. The app opens without signal.'));
+  try{ await navigator.serviceWorker.register('sw.js'); }
+  catch(e){
+    if(!navigator.serviceWorker.controller) show('not set up yet. Open the app with signal, and check that sw.js is next to index.html on GitHub.');
+  }
+  // Ask the browser not to clear this app's data when storage runs low
+  try{ if(navigator.storage && navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+})();
 </script>
 </body>
 </html>
