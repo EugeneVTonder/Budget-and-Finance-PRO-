@@ -770,6 +770,12 @@
   .theme-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
   .theme-card{ border:2px solid transparent; background:none; padding:4px; border-radius:20px; text-align:left; color:var(--text); font-size:14px; font-weight:600; } .theme-card.on{ border-color:var(--act); }
   .theme-card .tp{ display:flex; flex-direction:column; gap:7px; border-radius:15px; padding:12px; margin-bottom:7px; } .theme-card .tp i{ display:block; border-radius:5px; } .theme-card .tp .row{ display:flex; gap:6px; padding:8px; border-radius:9px; } .theme-card .nm{ display:block; padding:0 6px 4px; }
+  /* ===== 2.7: reach the bottom edge in the iPhone Home Screen app =====
+     iOS 26 (WebKit bug 301108) opens the app one status bar too short unless the page is as tall as the
+     screen. The page itself must also be what scrolls, so body may not be a scroll box of its own. */
+  body{ height:auto; min-height:100%; overflow:visible; }
+  @media (display-mode: standalone){ html{ min-height:min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); } }
+  #modeSelector{ padding-bottom:max(8px, calc(env(safe-area-inset-bottom, 0px) - 6px)); }
 </style>
 <script>
 try{ const t = JSON.parse(localStorage.getItem('bfpTheme')); if(t) document.documentElement.dataset.theme = t.auto ? (matchMedia('(prefers-color-scheme: dark)').matches ? t.dark : t.light) : t.one; }catch(e){}
@@ -1564,7 +1570,7 @@ try{ const t = JSON.parse(localStorage.getItem('bfpTheme')); if(t) document.docu
     <button class="plain-btn" onclick="exportCSV()">Export expenses as CSV</button>
   </div>
   <div class="set-page hidden" data-page="about" data-title="About">
-    <div class="note" style="margin-top:0;">Budget and Finance PRO, version 2.6.<br><span id="offlineStatus">Offline mode: checking…</span><br>Your data stays in this browser on this device. If you use "Add location", your coordinates are sent to OpenStreetMap to look up the place name.</div>
+    <div class="note" style="margin-top:0;">Budget and Finance PRO, version 2.7.<br><span id="offlineStatus">Offline mode: checking…</span><br>Your data stays in this browser on this device. If you use "Add location", your coordinates are sent to OpenStreetMap to look up the place name.</div>
   </div>
 </div>
 <script>
