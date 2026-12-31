@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Budget and Finance PRO",
+  "short_name": "Budget PRO",
+  "description": "Personal budget, income and savings tracker. Data stays on this phone.",
+  "lang": "en-ZA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17191F",
+  "theme_color": "#17191F",
+  "icons": [
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}
